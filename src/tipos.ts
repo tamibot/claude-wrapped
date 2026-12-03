@@ -10,7 +10,10 @@ type Base = {
   pregunta?: string;
   /** Color de fondo de la lámina (hex). Si falta, se toma de la paleta. */
   fondo?: string;
+  /** Clawd de la lámina. Si falta, sale uno con la acción típica del tipo: todas lo llevan. */
   clawd?: ClawdCfg;
+  /** Ícono junto a la pregunta: "github" (incluido) o una ruta de public/, p. ej. "logos/n8n.svg". */
+  icono?: string;
   transicion?: Transicion;
 };
 

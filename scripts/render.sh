@@ -17,7 +17,7 @@ DATA=public/wrapped.json; [ -f "$DATA" ] || DATA=public/ejemplo.json
 read -r N R < <(python3 -c "import json;t=[l['tipo'] for l in json.load(open('$DATA'))['laminas']];print(len(t), t.index('rounds') if 'rounds' in t else -1)")
 echo "Datos: $DATA · $N láminas · $((N * 7)) s"
 
-EXTRA=(--crf 18)
+EXTRA=(--crf 16 --x264-preset slow)
 [ "${1:-}" = "--borrador" ] && EXTRA=(--crf 28 --scale 0.5)
 
 npx remotion render Wrapped out/video-mudo.mp4 --codec h264 "${EXTRA[@]}" --log error

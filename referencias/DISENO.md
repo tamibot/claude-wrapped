@@ -37,7 +37,7 @@ Una sola idea por lámina. Si necesitas dos, son dos láminas.
 - Transiciones rotan entre cinco: subir, iris (desde Clawd), lado, cortina y zoom.
 
 ## Clawd
-- Pixel art en SVG (`viewBox -2 -3 18 13`), ~420 px de ancho, abajo a la izquierda.
+- Pixel art en SVG (`viewBox -2 -3 18 13`), 560 px de ancho, abajo a la izquierda. **Está en todas las láminas.**
 - **Llega con peso** (1,05 s): sube desde abajo, se estira, aplasta al tocar el suelo y se acomoda.
 - Parpadea dos veces y respira un momento; luego su acción, **finita**:
 
@@ -55,10 +55,11 @@ Una sola idea por lámina. Si necesitas dos, son dos láminas.
 | `linterna` | agenda / noche | barre con el haz de luz |
 | `chocar` | final | se acerca a la cámara a chocar la pinza |
 | `saltar` | cualquiera | dos saltitos |
+| `escribir` | «mientras tanto, yo» | tipea en una laptop |
 
 - Accesorios: `gorro`, `audifonos`, `casco`, `vincha`, `lazo`, `corbata`, `lentes`, `celular`,
   `medalla`, `caja`, `linterna` (los mini Clawds de la familia usan uno cada uno).
-- La burbuja de diálogo sale de Clawd con un pop, frase de 2 a 6 palabras.
+- La burbuja (42 px, con cola) sale después de que Clawd aterriza; en rounds, después del KO.
 
 ## Sincronía con la música
 - 137,14 BPM: cada lámina son 4 compases exactos, el corte cae en el tiempo 1.

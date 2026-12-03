@@ -1,5 +1,11 @@
 // Ayudas de movimiento compartidas. Todo se calcula por frame: el render es determinista.
-import {Easing, interpolate, spring} from 'remotion';
+import React from 'react';
+import {Easing, interpolate, useCurrentFrame} from 'remotion';
+
+/** Cuántos frames antes del inicio de la lámina empieza su transición: la lámina se dibuja
+ *  (con todo en su estado inicial) mientras entra, y su segundo 0 sigue cayendo con la música. */
+export const Desfase = React.createContext(0);
+export const useFrame = () => useCurrentFrame() - React.useContext(Desfase);
 
 export const CARD_S = 7; // segundos por lámina
 export const TRANS_S = 0.5; // solape de la transición

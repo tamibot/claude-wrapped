@@ -63,8 +63,10 @@ Escribe `public/wrapped.json` siguiendo `src/tipos.ts` (ejemplo completo: `publi
 guía de cada tipo: `referencias/ESQUEMA.md`). Reglas:
 
 - 12 a 16 láminas, 7 s cada una. Una sola idea por lámina.
-- Cada Clawd con una acción distinta (`saludar`, `cafe`, `trotar`, `dormir`, `sudar`, `cargar`,
-  `bailar`, `pensar`, `ko` en rounds, `linterna` en agenda, `chocar` en el final).
+- **Todas las láminas llevan a Clawd** con una acción y una frase (`dice`, 2 a 5 palabras): `saludar`,
+  `cafe`, `trotar`, `dormir`, `sudar`, `cargar`, `bailar`, `pensar`, `saltar`, `escribir` (kpis), `ko` en
+  rounds, `linterna` en agenda, `chocar` en el final.
+- Láminas con datos de GitHub (mes a mes, racha): `"icono": "github"`.
 - Textos cortos: frases de 3 a 8 palabras. Nada de párrafos.
 
 ## 6 · Revisar antes de renderizar
@@ -81,7 +83,7 @@ vacíos?, ¿se lee en un celular?, ¿algún número no cuadra con su fuente? Cor
 ## 7 · Render
 
 ```bash
-bash scripts/render.sh --borrador   # media resolución, rápido, para revisar
+bash scripts/render.sh --borrador   # media resolución: se ve borroso, sólo para revisar tiempos. Nunca lo entregues
 bash scripts/render.sh              # final: out/mi-wrapped.mp4
 ```
 

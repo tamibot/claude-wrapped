@@ -1,10 +1,11 @@
 // Clawd en pixel art. Cada acción es FINITA: entra, hace una cosa y queda quieto (nada en bucle).
 import React from 'react';
-import {interpolate, spring, useCurrentFrame, useVideoConfig, Easing} from 'remotion';
+import {interpolate, spring, useVideoConfig, Easing} from 'remotion';
+import {useFrame} from './anim';
 
 export type Accion =
   | 'saludar' | 'cafe' | 'trotar' | 'saltar' | 'dormir' | 'cargar' | 'bailar'
-  | 'ko' | 'chocar' | 'linterna' | 'sudar' | 'pensar';
+  | 'ko' | 'chocar' | 'linterna' | 'sudar' | 'pensar' | 'escribir';
 
 export type Accesorio =
   | 'gorro' | 'audifonos' | 'casco' | 'vincha' | 'lazo' | 'corbata' | 'lentes'
@@ -47,7 +48,7 @@ export const Clawd: React.FC<{
   style?: React.CSSProperties;
   sinSombra?: boolean;
 }> = ({accion = 'saludar', acc = [], color = '#D97757', ancho = 300, entra = 0.5, actua = 1.6, dice, style, sinSombra}) => {
-  const frame = useCurrentFrame();
+  const frame = useFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps;
   const f0 = entra * fps, fa = actua * fps;
@@ -86,8 +87,11 @@ export const Clawd: React.FC<{
 
   switch (accion) {
     case 'saludar': {
-      const w = frame > fa && frame < fa + 2.2 * fps ? Math.sin((frame - fa) / 3.2) * 34 : 0;
-      brazoDer = <g key="w" transform={`rotate(${-Math.abs(w)} 13 3)`}>{R(13, 1, 1, 2, O)}{R(14, -.2, 1, 2, O)}</g>;
+      // levanta el brazo, saluda y lo baja: fuera de esa ventana queda en reposo
+      if (frame > fa && frame < fa + 2.2 * fps) {
+        const w = Math.sin((frame - fa) / 3.2) * 34;
+        brazoDer = <g key="w" transform={`rotate(${-Math.abs(w)} 13 3)`}>{R(13, 1, 1, 2, O)}{R(14, -.2, 1, 2, O)}</g>;
+      }
       break;
     }
     case 'cafe': {
@@ -151,7 +155,7 @@ export const Clawd: React.FC<{
     }
     case 'chocar': {
       const s = interpolate(frame, [fa, fa + 0.6 * fps], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.back(1.4))});
-      scale = 1 + s * 0.9; ty -= s * 60;
+      scale = 1 + s * 0.5; ty -= s * 60;
       if (s > 0) {
         brazoIzq = <g key="l">{R(0, 1, 1, 2, O)}{R(-1, 0, 1, 2, O)}</g>;
         brazoDer = <g key="r">{R(13, 1, 1, 2, O)}{R(14, 0, 1, 2, O)}</g>;
@@ -160,7 +164,7 @@ export const Clawd: React.FC<{
     }
     case 'linterna': {
       const b = interpolate(frame, [fa, fa + 3 * fps], [-12, 14], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.sin)});
-      extra = <path key="haz" d="M16.8 3.8L26 0.6V8.4z" fill="#FFE9A8" opacity={0.5} transform={`rotate(${b} 16.8 4)`} />;
+      extra = <path key="haz" d="M16.8 3.8L26 0.6V8.4z" fill="#FFF3B0" opacity={0.8} transform={`rotate(${b} 16.8 4)`} />;
       break;
     }
     case 'sudar':
@@ -171,6 +175,16 @@ export const Clawd: React.FC<{
       });
       accs.add('casco');
       break;
+    case 'escribir': {
+      // tipea en una laptop: los brazos se turnan durante 3 s
+      const on = frame > fa && frame < fa + 3 * fps;
+      const turno = on ? Math.floor((frame - fa) / (fps * 0.09)) % 2 : 0;
+      brazoIzq = R(0, 4.4 - (on && turno ? 0.7 : 0), 2, 1, O, 'tl');
+      brazoDer = R(12, 4.4 - (on && !turno ? 0.7 : 0), 2, 1, O, 'tr');
+      ojos = on ? 'abajo' : ojos;
+      extra = <g key="laptop">{R(2.4, 4.6, 9.2, 3.4, '#C9CED6')}{R(1.6, 7.8, 10.8, .8, '#8A9099')}<circle cx="7" cy="6.3" r=".55" fill="#fff" /></g>;
+      break;
+    }
     case 'pensar': {
       const p = interpolate(frame, [fa, fa + 0.5 * fps], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
       brazoDer = <g key="p">{R(13, 3, 1, 2, O)}{R(12, 1.6 + (1 - p), 1, 1.6, O)}</g>;
@@ -180,19 +194,28 @@ export const Clawd: React.FC<{
 
   const ojosNodo =
     ojos === 'dormido' ? <g>{R(3.6, 4, 1.8, .5, K)}{R(8.6, 4, 1.8, .5, K)}</g>
+    : ojos === 'abajo' ? <g>{R(4, 4, 1, 1.4, K)}{R(9, 4, 1, 1.4, K)}</g>
     : ojos === 'ko' ? <path d="M3.4 2.9l2 2M5.4 2.9l-2 2M8.4 2.9l2 2M10.4 2.9l-2 2" stroke={K} strokeWidth=".55" />
     : <g transform={`translate(0 ${4 * (1 - parpadeo)}) scale(1 ${parpadeo})`}>{R(4, 3, 1, 2, K)}{R(9, 3, 1, 2, K)}</g>;
 
-  const burbuja = dice ? spring({frame: frame - (actua + 0.3) * fps, fps, config: {damping: 12}}) : 0;
+  // La burbuja nunca sale antes de que Clawd haya llegado, y sube si lleva algo en la cabeza.
+  const habla = accion === 'ko' ? actua + 3.2 : Math.max(actua, entra + 1.05) + 0.3; // tras el KO, si es pelea
+  const burbuja = dice ? spring({frame: frame - habla * fps, fps, config: {damping: 13, stiffness: 140}}) : 0;
+  const sobre = accion === 'chocar' ? 0.75 : accs.has('gorro') ? 0.2 : accs.has('casco') ? 0.06 : 0; // chocar crece hacia arriba
 
   return (
     <div style={{position: 'absolute', width: ancho, ...style}}>
       {dice && burbuja > 0.01 && (
         <div style={{
-          position: 'absolute', bottom: '100%', left: '35%', marginBottom: 8, transformOrigin: '20% 100%',
-          transform: `scale(${burbuja})`, background: '#fff', color: K, padding: '14px 22px', borderRadius: 22,
-          fontSize: 30, fontWeight: 800, whiteSpace: 'nowrap', boxShadow: '0 6px 0 rgba(0,0,0,.18)',
-        }}>{dice}</div>
+          position: 'absolute', zIndex: 2, bottom: '100%', left: '38%', marginBottom: 24 + sobre * ancho, transformOrigin: '30px 100%',
+          transform: `translateX(${tx}px) scale(${burbuja})`, opacity: Math.min(1, burbuja * 2), background: '#fff', color: K, padding: '20px 30px', borderRadius: 30,
+          fontSize: 42, fontWeight: 850, lineHeight: 1.15, whiteSpace: 'nowrap', boxShadow: '0 10px 0 rgba(0,0,0,.2)',
+        }}>
+          {dice}
+          {/* cola de la burbuja, apuntando a Clawd */}
+          <div style={{position: 'absolute', left: 34, top: '100%', width: 0, height: 0,
+            borderLeft: '16px solid transparent', borderRight: '16px solid transparent', borderTop: '20px solid #fff'}} />
+        </div>
       )}
       <svg viewBox="-2 -3 18 13" shapeRendering="crispEdges" style={{width: '100%', overflow: 'visible',
         transform: `translate(${tx}px, ${y + ty}px) rotate(${rot}deg) scale(${sx * scale}, ${sy * scale})`, transformOrigin: '50% 100%'}}>

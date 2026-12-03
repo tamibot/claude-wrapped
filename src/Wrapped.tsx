@@ -1,7 +1,7 @@
 // Arma la película: cada lámina dura CARD_S y entra sobre la anterior con su transición.
 import React from 'react';
 import {AbsoluteFill, Easing, interpolate, Sequence, useCurrentFrame, useVideoConfig} from 'remotion';
-import {CARD_S, TRANS_S, clamp} from './anim';
+import {CARD_S, Desfase, TRANS_S, clamp} from './anim';
 import {LaminaVista} from './Laminas';
 import type {Transicion, Wrapped as W} from './tipos';
 
@@ -52,9 +52,9 @@ export const Wrapped: React.FC<W> = (w) => {
       {w.laminas.map((l, i) => (
         <Sequence key={i} from={Math.max(0, i * card - (i ? TRANS_S * fps : 0))} durationInFrames={card + TRANS_S * fps}>
           <Entrada tipo={l.transicion ?? ROTA[i % ROTA.length]}>
-            <Sequence from={i ? TRANS_S * fps : 0} layout="none">
+            <Desfase.Provider value={i ? TRANS_S * fps : 0}>
               <LaminaVista l={l} fondo={l.fondo ?? paleta[i % paleta.length]} anio={w.anio} />
-            </Sequence>
+            </Desfase.Provider>
           </Entrada>
         </Sequence>
       ))}

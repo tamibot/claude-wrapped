@@ -12,7 +12,8 @@ Campos comunes de toda lámina (todos opcionales):
 |---|---|
 | `pregunta` | texto chico arriba |
 | `fondo` | color hex; si falta, sale de la paleta |
-| `clawd` | `{ "accion": "cafe", "dice": "Y sin horas extra.", "acc": ["lentes"], "color": "#D97757" }` |
+| `clawd` | `{ "accion": "cafe", "dice": "Y sin horas extra.", "acc": ["lentes"], "color": "#D97757" }`. Si falta, sale el Clawd típico del tipo: **todas las láminas lo llevan**. Ponle siempre `dice`. |
+| `icono` | `"github"` (incluido) o una ruta de `public/`: va junto a la pregunta. Úsalo en las láminas con datos de GitHub. |
 | `transicion` | `subir`, `iris`, `lado`, `cortina` o `zoom` |
 
 ## Tipos
