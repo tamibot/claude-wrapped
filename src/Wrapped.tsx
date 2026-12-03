@@ -1,7 +1,8 @@
 // Arma la película: cada lámina dura CARD_S y entra sobre la anterior con su transición.
 import React from 'react';
 import {AbsoluteFill, Easing, interpolate, Sequence, useCurrentFrame, useVideoConfig} from 'remotion';
-import {CARD_S, Desfase, TRANS_S, clamp} from './anim';
+import {CARD_S, Desfase, PORTADA_S, TRANS_S, clamp} from './anim';
+import {Clawd} from './Clawd';
 import {LaminaVista} from './Laminas';
 import type {Transicion, Wrapped as W} from './tipos';
 
@@ -43,6 +44,26 @@ const Progreso: React.FC<{n: number}> = ({n}) => {
   );
 };
 
+/** Portada: el primer cuadro dice «Claude Wrapped 2026», para que la miniatura del reel o la historia
+ *  se entienda sola. Se va en el último cuarto de segundo y deja ver la intro. */
+const Portada: React.FC<{anio: number}> = ({anio}) => {
+  const f = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const op = interpolate(f, [(PORTADA_S - 0.25) * fps, PORTADA_S * fps], [1, 0], clamp);
+  if (op <= 0) return null;
+  return (
+    <AbsoluteFill style={{background: '#0d0d0d', opacity: op, padding: '170px 80px', color: '#fff',
+      fontFamily: 'Inter, "SF Pro Display", system-ui, sans-serif'}}>
+      <div style={{fontFamily: 'ui-monospace, Menlo, monospace', fontSize: 48, color: '#C6FF3D'}}>$ claude wrapped --year {anio}</div>
+      <div style={{fontSize: 224, fontWeight: 900, lineHeight: 0.9, letterSpacing: '-0.045em', marginTop: 110}}>
+        Claude<br /><span style={{color: '#E8835F'}}>Wrapped</span><br /><span style={{color: '#C6FF3D'}}>{anio}</span>
+      </div>
+      <div style={{fontSize: 58, fontWeight: 800, marginTop: 56, opacity: 0.85}}>Mi año con Claude Code</div>
+      <Clawd accion="saludar" ancho={560} entra={-5} actua={99} sinSombra style={{left: 260, bottom: 110}} />
+    </AbsoluteFill>
+  );
+};
+
 export const Wrapped: React.FC<W> = (w) => {
   const {fps} = useVideoConfig();
   const card = CARD_S * fps;
@@ -59,6 +80,7 @@ export const Wrapped: React.FC<W> = (w) => {
         </Sequence>
       ))}
       <Progreso n={w.laminas.length} />
+      {w.portada !== false && <Portada anio={w.anio} />}
     </AbsoluteFill>
   );
 };

@@ -7,7 +7,11 @@ import {Easing, interpolate, useCurrentFrame} from 'remotion';
 export const Desfase = React.createContext(0);
 export const useFrame = () => useCurrentFrame() - React.useContext(Desfase);
 
-export const CARD_S = 6; // segundos por lámina (con 7 se sentía lento). Si cambias esto, render.sh lo pasa a la música
+// Segundos por lámina. 5,5 s × 10 láminas = 55 s: entra en una historia o un reel de Instagram (≤ 59 s).
+// Con 7 se sentía lento. Si lo cambias, render.sh se lo pasa a la música.
+export const CARD_S = 5.5;
+/** La portada tapa el primer segundo: es el primer cuadro, el que IG usa de miniatura. */
+export const PORTADA_S = 1;
 export const TRANS_S = 0.5; // solape de la transición
 
 export const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;

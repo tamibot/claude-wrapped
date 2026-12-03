@@ -1,6 +1,6 @@
 # Claude Wrapped · instrucciones para Claude
 
-Este repo hace un video vertical (1080×1920, 60 fps, ~90 s) con el año de la persona en Claude Code,
+Este repo hace un video vertical (1080×1920, 60 fps) con el año de la persona en Claude Code,
 estilo «wrapped», con Clawd como protagonista. Cuando la persona diga algo como **«haz mi video del
 año»**, **«haz mi wrapped»**, **«make my year video»** o `/wrapped`, sigue este flujo completo.
 Antes de empezar lee `referencias/COMO-SE-HACE.md` (el porqué de cada paso) y `referencias/DISENO.md`.
@@ -69,7 +69,15 @@ al final **de dónde sale cada número**. Muéstraselo y espera su OK o sus camb
 Escribe `public/wrapped.json` siguiendo `src/tipos.ts` (ejemplo completo: `public/ejemplo.json`,
 guía de cada tipo: `referencias/ESQUEMA.md`). Reglas:
 
-- 12 a 16 láminas, 6 s cada una. Una sola idea por lámina.
+- **Formato por defecto: historias y reels de Instagram.** 10 láminas de 5,5 s = 55 s (IG corta a los
+  60 s). El primer cuadro es la portada «Claude Wrapped {año}», que IG usa de miniatura (`portada`,
+  activada por defecto). Orden recomendado (como `public/ejemplo.json`): intro · horas · mes a mes ·
+  racha · ¿qué hicimos? / ¿para quién? · herramientas · familia · frases · rounds · final.
+- **Formato largo, sólo si la persona lo pide:** hasta 15 láminas (~83 s), sumando mejor hora, día más
+  largo, grandes proyectos, «mientras tanto, yo» y «mientras dormías» (ver `public/ejemplo-largo.json`).
+- Pon `fondo` en cada lámina (los colores de `public/ejemplo.json`): la paleta por posición está
+  pensada para el orden largo.
+- Una sola idea por lámina.
 - **Todas las láminas llevan a Clawd** con una acción y una frase (`dice`, 2 a 5 palabras): `saludar`,
   `cafe`, `trotar`, `dormir`, `sudar`, `cargar`, `bailar`, `pensar`, `saltar`, `escribir` (kpis), `ko` en
   rounds, `linterna` en agenda, `chocar` en el final.
@@ -80,7 +88,7 @@ guía de cada tipo: `referencias/ESQUEMA.md`). Reglas:
 
 ```bash
 npx tsc --noEmit
-mkdir -p out/stills && for i in 0 3 6 9 12; do npx remotion still Wrapped out/stills/l$i.jpg --frame=$((i*360+280)) --scale=0.4; done
+mkdir -p out/stills && for i in 0 2 4 6 8 9; do npx remotion still Wrapped out/stills/l$i.jpg --frame=$((i*330+270)) --scale=0.4; done
 ```
 
 Mira las fotos achicadas (ahorra contexto) y sé autocrítico: ¿algo tapa un texto?, ¿hay huecos

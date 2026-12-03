@@ -42,5 +42,7 @@ export type Wrapped = {
   nombre: string;
   /** colores de fondo que se alternan cuando una lámina no trae `fondo` */
   paleta?: string[];
+  /** Primer cuadro con «Claude Wrapped {anio}» (miniatura del reel). Por defecto sí. */
+  portada?: boolean;
   laminas: Lamina[];
 };

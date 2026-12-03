@@ -3,8 +3,11 @@
 La fuente de verdad es `src/tipos.ts`; el ejemplo completo, `public/ejemplo.json`.
 
 ```json
-{ "anio": 2026, "nombre": "Ana", "paleta": ["#0d0d0d", "#1B1035"], "laminas": [ … ] }
+{ "anio": 2026, "nombre": "Ana", "portada": true, "laminas": [ … ] }
 ```
+
+`portada` (por defecto `true`): el primer segundo muestra «Claude Wrapped {anio}», la miniatura del reel.
+`paleta`: colores que se alternan si una lámina no trae `fondo`.
 
 Campos comunes de toda lámina (todos opcionales):
 

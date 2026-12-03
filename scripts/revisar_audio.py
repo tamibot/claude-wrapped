@@ -16,7 +16,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument('video')
 ap.add_argument('--laminas', type=int, required=True)
 ap.add_argument('--rounds', type=int, default=-1)
-ap.add_argument('--card', type=float, default=6.0, help='segundos por lámina')
+ap.add_argument('--card', type=float, default=5.5, help='segundos por lámina')
 a = ap.parse_args()
 CARD, SR = a.card, 48000
 mal = []

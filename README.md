@@ -1,6 +1,7 @@
 # Claude Wrapped
 
-Tu año con Claude Code en un video vertical de ~90 segundos, estilo «wrapped» de Spotify:
+Tu año con Claude Code en un video vertical de 55 segundos, listo para historias y reels de Instagram,
+estilo «wrapped» de Spotify:
 horas trabajadas, mes a mes, racha, tu mejor hora, tus frases más repetidas, los proyectos grandes,
 las herramientas que conectaste, tu familia de agentes… con **Clawd** (el cangrejito de Claude Code)
 haciendo algo distinto en cada lámina.
@@ -97,6 +98,9 @@ referencias/
 ## Personalizar
 
 - **Colores:** `paleta` en `public/wrapped.json`, o `fondo` por lámina.
-- **Duración:** `CARD_S` en `src/anim.ts` (6 s por lámina); `render.sh` ajusta la música sola.
+- **Formato:** por defecto 10 láminas de 5,5 s (55 s) con portada «Claude Wrapped» en el primer cuadro,
+  para IG. ¿Lo quieres largo? Pídele a Claude «hazlo largo» (15 láminas, ~83 s, ver `public/ejemplo-largo.json`).
+- **Duración por lámina:** `CARD_S` en `src/anim.ts`; `render.sh` ajusta la música sola.
+- **Sin portada:** `"portada": false` en `public/wrapped.json`.
 - **Nuevas acciones de Clawd:** agrega un `case` en `src/Clawd.tsx`.
 - **Nuevo tipo de lámina:** agrégalo a `src/tipos.ts` y su diseño en `src/Laminas.tsx`.

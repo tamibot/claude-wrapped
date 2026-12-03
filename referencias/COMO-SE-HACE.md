@@ -36,7 +36,9 @@ proceso y cada corrección que pidió, para que tu video salga bien a la primera
 | «Pon el ícono de GitHub en las contribuciones» | `"icono": "github"` en mes a mes y en la racha. |
 | «Todas las láminas deben tener a Clawd» | Si a una lámina le falta, sale el de su tipo, siempre con una frase. |
 | «Que salte con sus patitas, no lo partas» | Cuando Clawd salta se mueve entero (cuerpo y patas), nunca el cuerpo solo. |
-| «Hazlo un poco más rápido» | Láminas de 6 s (antes 7): ~90 s en total. La música se recalcula sola para que cada lámina siga siendo 4 compases. |
+| «Hazlo un poco más rápido» | Láminas más cortas (de 7 s a 5,5 s). La música se recalcula sola para que cada lámina sean compases exactos. |
+| «La música la siento acelerada» | 3 compases por lámina en vez de 4: el tempo baja de 160 a ~131 BPM. |
+| «Una versión de máximo 59 s, que en el primer cuadro diga Claude Wrapped 2026» | Formato por defecto para IG: 10 láminas de 5,5 s y portada en el primer segundo. |
 
 ## Lo que salió mal y cómo se arregló
 
@@ -51,6 +53,8 @@ proceso y cada corrección que pidió, para que tu video salga bien a la primera
   aparecía de golpe. Ahora cada lámina se pinta durante su transición (`Desfase` en `src/anim.ts`).
 - **Burbujas tapando texto o saliendo antes que Clawd** → la burbuja sale después de que aterriza, sube
   si lleva gorro, y en la pelea sale después del KO.
+- **La lámina que sale se vaciaba en la transición** → mientras entra la nueva, la anterior queda
+  congelada en su estado final (textos, Clawd, comando tipeado), no vuelve al inicio.
 - **Confundir el ejemplo con los datos reales** → al mostrar un render con `ejemplo.json`, dilo. Los
   datos de ejemplo son inventados a propósito; los tuyos no pueden serlo.
 - **Música sin escuchar** → la pista se genera por código con el mismo tempo que las láminas

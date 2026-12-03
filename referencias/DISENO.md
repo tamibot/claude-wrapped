@@ -2,7 +2,10 @@
 
 ## Formato
 - 1080×1920, 60 fps (se ve fluido en el celular). Borrador a media resolución con `render.sh --borrador`.
-- Láminas de **6 s** (`CARD_S`), transición de **0,5 s** encima de la anterior. 15 láminas = 90 s.
+- Láminas de **5,5 s** (`CARD_S`), transición de **0,5 s** encima de la anterior. 10 láminas = 55 s,
+  para historias y reels de Instagram (≤ 59 s). Formato largo: 15 láminas.
+- **Portada** en el primer segundo: «Claude Wrapped {año}» grande, con Clawd. Es el cuadro que IG usa
+  de miniatura, así que tiene que entenderse sin sonido ni contexto.
 - Barras de progreso arriba, como historias de Instagram.
 
 ## Cada lámina, en tres tiempos
@@ -62,7 +65,8 @@ Una sola idea por lámina. Si necesitas dos, son dos láminas.
 - La burbuja (42 px, con cola) sale después de que Clawd aterriza; en rounds, después del KO.
 
 ## Sincronía con la música
-- 160 BPM con láminas de 6 s: cada lámina son 4 compases exactos, el corte cae en el tiempo 1.
+- Cada lámina son **3 compases** exactos (131 BPM con 5,5 s): el corte cae en el tiempo 1 y el tempo
+  no se siente acelerado (con 4 compases por lámina sonaba apurado).
 - Cuando Clawd salta se mueve entero, con sus patas.
 - En `rounds`, cada cita choca a los 1,45 · 2,25 · 3,05 · 3,85 s, igual que los golpes del audio.
 - En el final, Clawd choca la pinza a los 4,6 s, justo con el platillo.

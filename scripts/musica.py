@@ -1,5 +1,5 @@
-"""Pista del wrapped hecha con código (sin APIs ni licencias): cada lámina son 4 compases exactos
-(láminas de 6 s → 160 BPM), así los cortes caen en el tiempo fuerte.
+"""Pista del wrapped hecha con código (sin APIs ni licencias): cada lámina son 3 compases exactos
+(láminas de 5,5 s → 131 BPM; de 6 s → 120 BPM), así los cortes caen en el tiempo fuerte sin que el tempo se acelere.
 
     python3 scripts/musica.py --laminas 15 --rounds 11 --out out/musica.wav
 
@@ -16,11 +16,12 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--laminas', type=int, default=15)
 ap.add_argument('--rounds', type=int, default=-1, help='índice (desde 0) de la lámina de rounds')
 ap.add_argument('--out', default='out/musica.wav')
-ap.add_argument('--card', type=float, default=6.0, help='segundos por lámina (CARD_S de src/anim.ts)')
+ap.add_argument('--card', type=float, default=5.5, help='segundos por lámina (CARD_S de src/anim.ts)')
 A = ap.parse_args()
 SR, CARD, N_CARDS = 48000, A.card, A.laminas
 DUR = CARD * N_CARDS
-BEAT = CARD / 16
+COMPASES = 3                 # con 4 compases y láminas de 6 s la música sonaba acelerada (160 BPM)
+BEAT = CARD / (4 * COMPASES)
 rng = np.random.default_rng(7)
 L = np.zeros(int(DUR * SR)); R = np.zeros_like(L)
 
@@ -68,8 +69,9 @@ padL = np.zeros_like(L); padR = np.zeros_like(L)
 for c in range(N_CARDS):
     t0 = c * CARD
     full = c not in (0,)
-    for b in range(4):
-        tb = t0 + b * 4 * BEAT; ch = PROG[b]
+    for b in range(COMPASES):
+        nb = c * COMPASES + b                     # compás global: la progresión sigue de lámina en lámina
+        tb = t0 + b * 4 * BEAT; ch = PROG[nb % 4]
         p = pad(ch, 4 * BEAT + .3); i = int(tb * SR); n = min(len(p), len(L) - i)
         padL[i:i + n] += p[:n]; padR[i:i + n] += p[:n]
         for s in range(16):                       # arpegio en semicorcheas
@@ -84,7 +86,7 @@ for c in range(N_CARDS):
             if k in (1, 3) and c != A.rounds:
                 add(clap(), tk, .35)
             add(hat(), tk + BEAT / 2, .18, pan=.2)
-            add(bass(ROOT[b], BEAT / 2), tk + BEAT / 2, .32)
+            add(bass(ROOT[nb % 4], BEAT / 2), tk + BEAT / 2, .32)
     if c > 0:
         add(whoosh(), t0 - .45, .12)              # paso de lámina
     if c == 1:

@@ -10,7 +10,8 @@
    "clawd": {
     "accion": "saludar",
     "dice": "Lo revisé todo."
-   }
+   },
+   "fondo": "#0d0d0d"
   },
   {
    "tipo": "numero",
@@ -24,7 +25,8 @@
    "clawd": {
     "accion": "cafe",
     "dice": "Y sin horas extra."
-   }
+   },
+   "fondo": "#1B1035"
   },
   {
    "tipo": "barras",
@@ -110,7 +112,8 @@
     "accion": "saltar",
     "dice": "¡De 40 a 410!"
    },
-   "icono": "github"
+   "icono": "github",
+   "fondo": "#111111"
   },
   {
    "tipo": "calendario",
@@ -468,154 +471,8 @@
     "accion": "trotar",
     "dice": "Ni los domingos."
    },
-   "icono": "github"
-  },
-  {
-   "tipo": "barras",
-   "pregunta": "Tu mejor hora",
-   "titulo": "10 a 12 de la mañana",
-   "orientacion": "vertical",
-   "items": [
-    {
-     "etiqueta": "0",
-     "valor": 2,
-     "resaltar": false
-    },
-    {
-     "etiqueta": "",
-     "valor": 1,
-     "resaltar": false
-    },
-    {
-     "etiqueta": "",
-     "valor": 1,
-     "resaltar": false
-    },
-    {
-     "etiqueta": "",
-     "valor": 0,
-     "resaltar": false
-    },
-    {
-     "etiqueta": "",
-     "valor": 0,
-     "resaltar": false
-    },
-    {
-     "etiqueta": "",
-     "valor": 0,
-     "resaltar": false
-    },
-    {
-     "etiqueta": "6",
-     "valor": 1,
-     "resaltar": false
-    },
-    {
-     "etiqueta": "",
-     "valor": 4,
-     "resaltar": false
-    },
-    {
-     "etiqueta": "",
-     "valor": 9,
-     "resaltar": false
-    },
-    {
-     "etiqueta": "",
-     "valor": 14,
-     "resaltar": false
-    },
-    {
-     "etiqueta": "",
-     "valor": 20,
-     "resaltar": true
-    },
-    {
-     "etiqueta": "",
-     "valor": 21,
-     "resaltar": true
-    },
-    {
-     "etiqueta": "12",
-     "valor": 12,
-     "resaltar": false
-    },
-    {
-     "etiqueta": "",
-     "valor": 10,
-     "resaltar": false
-    },
-    {
-     "etiqueta": "",
-     "valor": 15,
-     "resaltar": false
-    },
-    {
-     "etiqueta": "",
-     "valor": 16,
-     "resaltar": false
-    },
-    {
-     "etiqueta": "",
-     "valor": 13,
-     "resaltar": false
-    },
-    {
-     "etiqueta": "",
-     "valor": 9,
-     "resaltar": false
-    },
-    {
-     "etiqueta": "18",
-     "valor": 7,
-     "resaltar": false
-    },
-    {
-     "etiqueta": "",
-     "valor": 8,
-     "resaltar": false
-    },
-    {
-     "etiqueta": "",
-     "valor": 9,
-     "resaltar": false
-    },
-    {
-     "etiqueta": "",
-     "valor": 8,
-     "resaltar": false
-    },
-    {
-     "etiqueta": "",
-     "valor": 6,
-     "resaltar": false
-    },
-    {
-     "etiqueta": "",
-     "valor": 4,
-     "resaltar": false
-    }
-   ],
-   "nota": "Y 30 horas de madrugada.",
-   "clawd": {
-    "accion": "dormir",
-    "dice": "¿Otra vez tú? Son las 3…"
-   }
-  },
-  {
-   "tipo": "numero",
-   "pregunta": "Tu día más largo",
-   "numero": 12,
-   "unidad": "horas seguidas",
-   "lineas": [
-    "18 de octubre.",
-    "Una tienda en línea nueva, un bot y una migración."
-   ],
-   "clawd": {
-    "accion": "sudar",
-    "dice": "Ese día sí sudé."
-   }
+   "icono": "github",
+   "fondo": "#0E1628"
   },
   {
    "tipo": "barras",
@@ -658,29 +515,8 @@
     "integraciones",
     "revisiones de código"
    ],
-   "titulo": "¿Para quién?"
-  },
-  {
-   "tipo": "proyectos",
-   "titulo": "Grandes proyectos",
-   "items": [
-    {
-     "titulo": "La mudanza a la nube",
-     "detalle": "De un servidor viejo a uno nuevo, sin apagar nada."
-    },
-    {
-     "titulo": "El bot de ventas",
-     "detalle": "Responde, cotiza y agenda solo."
-    },
-    {
-     "titulo": "La app de reservas",
-     "detalle": "De la idea a producción en un mes."
-    }
-   ],
-   "clawd": {
-    "accion": "cargar",
-    "dice": "Esta caja pesa."
-   }
+   "titulo": "¿Para quién?",
+   "fondo": "#C6FF3D"
   },
   {
    "tipo": "logos",
@@ -711,8 +547,8 @@
      "logo": "ejemplo-logos/postgresql.svg"
     },
     {
-     "nombre": "Stripe",
-     "logo": "ejemplo-logos/stripe.svg"
+     "nombre": "WhatsApp",
+     "logo": "ejemplo-logos/whatsapp.svg"
     },
     {
      "nombre": "Notion",
@@ -722,7 +558,8 @@
    "clawd": {
     "accion": "bailar",
     "dice": "Todo habla con todo."
-   }
+   },
+   "fondo": "#0F2A2A"
   },
   {
    "tipo": "familia",
@@ -765,7 +602,8 @@
    "clawd": {
     "accion": "saludar",
     "dice": "Y yo, el papá."
-   }
+   },
+   "fondo": "#F1E6CF"
   },
   {
    "tipo": "lista",
@@ -793,7 +631,8 @@
    "clawd": {
     "accion": "pensar",
     "dice": "Me las sé."
-   }
+   },
+   "fondo": "linear-gradient(180deg, #1E5137, #121212 48%)"
   },
   {
    "tipo": "rounds",
@@ -808,58 +647,8 @@
    "clawd": {
     "accion": "ko",
     "dice": "Tenías razón."
-   }
-  },
-  {
-   "tipo": "kpis",
-   "pregunta": "Mientras tanto, yo…",
-   "items": [
-    {
-     "valor": 31000,
-     "etiqueta": "comandos"
-    },
-    {
-     "valor": 8200,
-     "etiqueta": "archivos leídos"
-    },
-    {
-     "valor": 5100,
-     "etiqueta": "ediciones"
-    },
-    {
-     "valor": 140,
-     "etiqueta": "ayudantes"
-    }
-   ],
-   "pie": "Hasta 5 trabajando a la vez.",
-   "clawd": {
-    "accion": "escribir",
-    "dice": "Mis pinzas, cansadas."
-   }
-  },
-  {
-   "tipo": "agenda",
-   "pregunta": "Mientras dormías",
-   "numero": 12,
-   "unidad": "tareas programadas",
-   "filas": [
-    {
-     "cuando": "7:00",
-     "que": "Tu agenda del día"
-    },
-    {
-     "cuando": "LUNES",
-     "que": "El reporte de ventas"
-    },
-    {
-     "cuando": "SIEMPRE",
-     "que": "Avisos si algo se cae"
-    }
-   ],
-   "clawd": {
-    "accion": "linterna",
-    "dice": "Yo vigilo."
-   }
+   },
+   "fondo": "#B3122A"
   },
   {
    "tipo": "final",
@@ -869,7 +658,8 @@
    "clawd": {
     "accion": "chocar",
     "dice": "¡Choca esa pinza!"
-   }
+   },
+   "fondo": "#111111"
   }
  ]
 }
