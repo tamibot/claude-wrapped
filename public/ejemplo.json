@@ -5,7 +5,7 @@
   {
    "tipo": "intro",
    "comando": "$ claude wrapped --year 2026",
-   "titulo": "Tu 2026 con Claude",
+   "titulo": "Tu 2026\ncon Claude",
    "sub": "Todo tu año, en números.",
    "clawd": {
     "accion": "saludar",

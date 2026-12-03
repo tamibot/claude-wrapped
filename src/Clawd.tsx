@@ -58,12 +58,12 @@ export const Clawd: React.FC<{
   if (accion === 'linterna') accs.add('linterna');
   if (accion === 'ko') accs.add('guantes');
 
-  // Aterrizaje: cae con peso, aplasta y rebota una vez.
-  const caida = spring({frame: frame - f0, fps, config: {damping: 14, mass: 0.9, stiffness: 120}});
-  const y = interpolate(caida, [0, 1], [-2200, 0]);
-  const impacto = frame - f0 - 0.42 * fps;
-  const squash = impacto > 0 ? Math.exp(-impacto / 6) * Math.cos(impacto / 2.2) * 0.16 : 0;
-  let sx = 1 + squash, sy = 1 - squash;
+  // Llegada del video original: sube desde abajo, se estira, aplasta al tocar el suelo y se acomoda (1,05 s).
+  const k = [0, 0.55, 0.72, 0.86, 1].map((x) => f0 + x * 1.05 * fps);
+  const o = {...{extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const, easing: Easing.bezier(0.3, 0, 0.3, 1)};
+  const y = interpolate(frame, k, [1100, -59, 0, 0, 0], o);
+  let sx = interpolate(frame, k, [0.92, 0.96, 1.12, 0.97, 1], o);
+  let sy = interpolate(frame, k, [1.1, 1.07, 0.86, 1.03, 1], o);
   let tx = 0, ty = 0, rot = 0, scale = 1;
 
   // Parpadeo dos veces y respiración corta.

@@ -5,9 +5,14 @@ import {CARD_S, TRANS_S, clamp} from './anim';
 import {LaminaVista} from './Laminas';
 import type {Transicion, Wrapped as W} from './tipos';
 
-// Ningún fondo usa el naranja de Clawd (#D97757): se perdería contra el fondo.
-const PALETA = ['#121212', '#2B59C3', '#E5267A', '#0E7C66', '#1F1F1F', '#B91C1C', '#0B5FA5', '#14532D'];
-const ROTA: Transicion[] = ['subir', 'iris', 'lado', 'cortina', 'zoom'];
+// Los fondos del video original, en el orden de public/ejemplo.json (uno por lámina).
+// Ninguno es del naranja de Clawd (#D97757): se perdería contra el fondo.
+const PALETA = [
+  '#0d0d0d', '#1B1035', '#111111', '#0E1628', 'linear-gradient(180deg, #070B2E, #1A2580)',
+  '#FFD23F', '#C6FF3D', '#232F3E', '#0F2A2A', '#F1E6CF',
+  'linear-gradient(180deg, #1E5137, #121212 48%)', '#B3122A', '#E9F1FF', 'linear-gradient(180deg, #050A1F, #0B1A40)', '#111111',
+];
+const ROTA: Transicion[] = ['iris', 'subir', 'cortina', 'lado', 'iris', 'zoom', 'subir', 'lado', 'cortina', 'iris', 'subir', 'zoom', 'lado', 'cortina', 'iris'];
 
 const Entrada: React.FC<{tipo: Transicion; children: React.ReactNode}> = ({tipo, children}) => {
   const f = useCurrentFrame();
@@ -46,9 +51,9 @@ export const Wrapped: React.FC<W> = (w) => {
     <AbsoluteFill style={{background: '#000'}}>
       {w.laminas.map((l, i) => (
         <Sequence key={i} from={Math.max(0, i * card - (i ? TRANS_S * fps : 0))} durationInFrames={card + TRANS_S * fps}>
-          <Entrada tipo={i === 0 ? 'zoom' : l.transicion ?? ROTA[i % ROTA.length]}>
+          <Entrada tipo={l.transicion ?? ROTA[i % ROTA.length]}>
             <Sequence from={i ? TRANS_S * fps : 0} layout="none">
-              <LaminaVista l={l} fondo={l.fondo ?? (l.tipo === 'familia' ? '#121212' : paleta[i % paleta.length])} anio={w.anio} />
+              <LaminaVista l={l} fondo={l.fondo ?? paleta[i % paleta.length]} anio={w.anio} />
             </Sequence>
           </Entrada>
         </Sequence>

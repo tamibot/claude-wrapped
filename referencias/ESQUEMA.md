@@ -3,7 +3,7 @@
 La fuente de verdad es `src/tipos.ts`; el ejemplo completo, `public/ejemplo.json`.
 
 ```json
-{ "anio": 2026, "nombre": "Ana", "paleta": ["#121212", "#D97757"], "laminas": [ … ] }
+{ "anio": 2026, "nombre": "Ana", "paleta": ["#0d0d0d", "#1B1035"], "laminas": [ … ] }
 ```
 
 Campos comunes de toda lámina (todos opcionales):
@@ -19,7 +19,7 @@ Campos comunes de toda lámina (todos opcionales):
 
 | `tipo` | Para | Campos propios |
 |---|---|---|
-| `intro` | portada | `titulo`, `sub`, `comando` (texto de terminal) |
+| `intro` | portada | `titulo` (`\n` parte la línea; la segunda va en coral), `sub`, `comando` (se escribe en verde) |
 | `numero` | horas, día más largo | `numero`, `unidad`, `lineas[]` |
 | `barras` | mes a mes, hora del día, sectores | `orientacion` (`vertical`/`horizontal`), `items[{etiqueta, valor, resaltar, mostrarValor}]`, `titulo`, `nota` |
 | `calendario` | racha | `numero`, `unidad`, `lineas[]`, `inicio` (YYYY-MM-DD), `dias[]` (un número por día), `racha{desde,hasta}`, `nota` |

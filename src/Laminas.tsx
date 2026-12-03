@@ -2,16 +2,18 @@
 import React from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig, interpolate, Easing} from 'remotion';
 import {Clawd} from './Clawd';
-import {clamp, contar, crecer, fmt, mascara, pop, subir, tinta} from './anim';
+import {acercar, clamp, contar, crecer, fmt, mascara, pop, subir, tinta} from './anim';
 import type {Lamina} from './tipos';
 
 const ACENTO = '#FFD23F';
+const LIMA = '#C6FF3D'; // el verde del video original: comando, números y récords sobre fondo oscuro
+const CORAL = '#E8835F';
 const S: Record<string, React.CSSProperties> = {
-  pregunta: {fontSize: 48, fontWeight: 800, opacity: 0.85, letterSpacing: '-0.01em'},
-  titulo: {fontSize: 104, fontWeight: 900, lineHeight: 0.98, letterSpacing: '-0.035em', marginTop: 18},
-  grande: {fontSize: 250, fontWeight: 900, lineHeight: 0.9, letterSpacing: '-0.05em', fontVariantNumeric: 'tabular-nums'},
-  unidad: {fontSize: 70, fontWeight: 900, letterSpacing: '-0.03em'},
-  linea: {fontSize: 46, fontWeight: 700, lineHeight: 1.25, marginTop: 18, opacity: 0.92},
+  pregunta: {fontSize: 46, fontWeight: 800, lineHeight: 1.25},
+  titulo: {fontSize: 96, fontWeight: 900, lineHeight: 0.98, letterSpacing: '-0.03em', marginTop: 36},
+  grande: {fontSize: 300, fontWeight: 900, lineHeight: 0.9, letterSpacing: '-0.05em', fontVariantNumeric: 'tabular-nums'},
+  unidad: {fontSize: 75, fontWeight: 900, letterSpacing: '-0.02em', lineHeight: 1.05},
+  linea: {fontSize: 48, fontWeight: 650, lineHeight: 1.28, marginTop: 36},
 };
 
 const Texto: React.FC<{d: number; style?: React.CSSProperties; children: React.ReactNode; tipo?: 'subir' | 'mascara'}> = ({d, style, children, tipo = 'subir'}) => {
@@ -20,16 +22,19 @@ const Texto: React.FC<{d: number; style?: React.CSSProperties; children: React.R
   return <div style={{...style, ...(tipo === 'mascara' ? mascara(f, fps, d) : subir(f, fps, d))}}>{children}</div>;
 };
 
-const NumeroGrande: React.FC<{valor: number; unidad: string; d?: number}> = ({valor, unidad, d = 0.6}) => {
+const NumeroGrande: React.FC<{valor: number; unidad: string; d?: number; color?: string}> = ({valor, unidad, d = 0.6, color}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   return (
-    <div style={{marginTop: 30}}>
-      <div style={{...S.grande, ...pop(f, fps, d)}}>{fmt(contar(f, fps, d, valor))}</div>
+    <div style={{marginTop: 60}}>
+      <div style={{...S.grande, color, ...acercar(f, fps, d)}}>{fmt(contar(f, fps, d, valor))}</div>
       <Texto d={d + 0.5} style={S.unidad}>{unidad}</Texto>
     </div>
   );
 };
+
+/** El color del récord: lima sobre fondo oscuro, tinta sobre claro. */
+const destaca = (tinta: string) => (tinta === '#ffffff' ? LIMA : '#141413');
 
 const Barras: React.FC<{l: Extract<Lamina, {tipo: 'barras'}>; color: string}> = ({l, color}) => {
   const f = useCurrentFrame();
@@ -44,7 +49,7 @@ const Barras: React.FC<{l: Extract<Lamina, {tipo: 'barras'}>; color: string}> = 
             <div key={i} style={{flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', height: '100%', justifyContent: 'flex-end'}}>
               {it.mostrarValor && <div style={{fontSize: 30, fontWeight: 900, opacity: p, marginBottom: 8}}>{fmt(it.valor)}</div>}
               <div style={{width: '100%', height: `${(it.valor / max) * 88 * p}%`, borderRadius: 10,
-                background: it.resaltar ? ACENTO : color, opacity: it.resaltar ? 1 : 0.55}} />
+                background: it.resaltar ? destaca(color) : color, opacity: it.resaltar ? 1 : 0.35}} />
               <div style={{fontSize: 26, fontWeight: 800, marginTop: 10, opacity: 0.85}}>{it.etiqueta}</div>
             </div>
           );
@@ -63,7 +68,7 @@ const Barras: React.FC<{l: Extract<Lamina, {tipo: 'barras'}>; color: string}> = 
               <span>{it.etiqueta}</span><span style={{fontVariantNumeric: 'tabular-nums'}}>{fmt(Math.round(it.valor * p))}</span>
             </div>
             <div style={{height: 22, borderRadius: 11, background: 'rgba(255,255,255,.18)', marginTop: 10}}>
-              <div style={{height: '100%', width: `${(it.valor / max) * 100 * p}%`, borderRadius: 11, background: it.resaltar ? ACENTO : color}} />
+              <div style={{height: '100%', width: `${(it.valor / max) * 100 * p}%`, borderRadius: 11, background: it.resaltar ? destaca(color) : color}} />
             </div>
           </div>
         );
@@ -134,19 +139,29 @@ const Familia: React.FC<{l: Extract<Lamina, {tipo: 'familia'}>}> = ({l}) => {
   );
 };
 
+/** El ring tiembla con cada golpe. */
+const sacudida = (t: number) => {
+  const g = [1.45, 2.25, 3.05, 3.85].find((h) => t >= h && t < h + 0.28);
+  if (g === undefined) return 'none';
+  const k = Math.floor((t - g) / 0.07) % 2 ? -1 : 1;
+  return `translate(${k * 13}px, ${-k * 8}px)`;
+};
+
 const Rounds: React.FC<{l: Extract<Lamina, {tipo: 'rounds'}>}> = ({l}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   return (
-    <div style={{marginTop: 40}}>
+    <div style={{marginTop: 40, transform: sacudida(f / fps)}}>
       {l.citas.map((c, i) => {
-        const d = 1.25 + i * 0.8; // coincide con los golpes de Clawd (actua = 1.45)
-        const p = interpolate(f, [d * fps, (d + 0.2) * fps], [0, 1], {...clamp, easing: Easing.out(Easing.back(2))});
+        const d = 1.05 + i * 0.8; // el golpe llega a los 1,45 · 2,25 · 3,05 · 3,85 s, con el audio
+        const p = interpolate(f, [d * fps, (d + 0.4) * fps], [0, 1], {...clamp, easing: Easing.bezier(0.55, 0, 0.9, 0.55)});
         const lado = i % 2 ? 1 : -1;
+        const llego = p >= 1;
         return (
-          <div key={i} style={{opacity: Math.min(1, p * 3), transform: `translateX(${(1 - p) * lado * 600}px) rotate(${lado * -2}deg)`,
-            background: '#fff', color: '#141413', borderRadius: 22, padding: '20px 28px', marginBottom: 20,
-            marginLeft: i % 2 ? 120 : 0, marginRight: i % 2 ? 0 : 120}}>
+          <div key={i} style={{opacity: Math.min(1, p * 3), width: 'fit-content', maxWidth: 800,
+            transform: llego ? `rotate(${lado * 1.4}deg)` : `translateX(${(1 - p) * lado * 1150}px) rotate(${lado * (2 + 6 * (1 - p))}deg) scale(${1 + 0.06 * p}, ${1 - 0.06 * p})`,
+            background: '#fff', color: '#141413', borderRadius: 30, padding: '24px 34px', marginBottom: 26, boxShadow: '13px 13px 0 #141413',
+            marginLeft: i % 2 ? 'auto' : 0}}>
             <div style={{fontSize: 22, fontWeight: 900, color: '#E63946'}}>ROUND {i + 1}</div>
             <div style={{fontSize: 38, fontWeight: 900, lineHeight: 1.1}}>{c}</div>
           </div>
@@ -168,6 +183,22 @@ const Kpis: React.FC<{l: Extract<Lamina, {tipo: 'kpis'}>}> = ({l}) => {
           <div style={{fontSize: 32, fontWeight: 800, opacity: 0.85}}>{k.etiqueta}</div>
         </div>
       ))}
+    </div>
+  );
+};
+
+/** El comando se escribe letra por letra en verde, con el cursor parpadeando. */
+const Terminal: React.FC<{texto: string}> = ({texto}) => {
+  const f = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const t = f / fps;
+  const [pre, cmd] = texto.startsWith('$ ') ? ['$ ', texto.slice(2)] : ['', texto];
+  const n = Math.floor(interpolate(t, [0.6, 1.9], [0, cmd.length], clamp));
+  const cursor = t > 7.2 || Math.floor(t / 0.4) % 2 === 0;
+  return (
+    <div style={{fontFamily: 'ui-monospace, Menlo, monospace', fontSize: 48, color: LIMA, whiteSpace: 'pre'}}>
+      {pre}{cmd.slice(0, n)}
+      <span style={{display: 'inline-block', width: 27, height: 53, background: LIMA, verticalAlign: -8, opacity: cursor ? 1 : 0}} />
     </div>
   );
 };
@@ -202,14 +233,16 @@ export const LaminaVista: React.FC<{l: Lamina; fondo: string; anio: number}> = (
   switch (l.tipo) {
     case 'intro':
       cuerpo = <>
-        {l.comando && <Texto d={0.2} style={{fontFamily: 'ui-monospace, Menlo, monospace', fontSize: 34, opacity: 0.8}}>{l.comando}</Texto>}
-        <Texto d={0.6} tipo="mascara" style={{...S.titulo, fontSize: 130, marginTop: 40}}>{l.titulo}</Texto>
-        {l.sub && <Texto d={1.3} style={S.linea}>{l.sub}</Texto>}
+        {l.comando && <Terminal texto={l.comando} />}
+        <Texto d={1.6} tipo="mascara" style={{...S.titulo, fontSize: 165, lineHeight: 0.92, marginTop: 160}}>
+          {l.titulo.split('\n').map((x, i) => <div key={i} style={i ? {color: CORAL} : undefined}>{x}</div>)}
+        </Texto>
+        {l.sub && <Texto d={2.1} style={S.linea}>{l.sub}</Texto>}
       </>;
       break;
     case 'numero':
       cuerpo = <>
-        <NumeroGrande valor={l.numero} unidad={l.unidad} />
+        <NumeroGrande valor={l.numero} unidad={l.unidad} color={destaca(color)} />
         {l.lineas?.map((x, i) => <Texto key={i} d={1.6 + i * 0.45} style={S.linea}>{x}</Texto>)}
       </>;
       break;
@@ -222,7 +255,7 @@ export const LaminaVista: React.FC<{l: Lamina; fondo: string; anio: number}> = (
       break;
     case 'calendario':
       cuerpo = <>
-        <NumeroGrande valor={l.numero} unidad={l.unidad} d={0.4} />
+        <NumeroGrande valor={l.numero} unidad={l.unidad} d={0.4} color={destaca(color)} />
         {l.lineas?.map((x, i) => <Texto key={i} d={1.2 + i * 0.4} style={S.linea}>{x}</Texto>)}
         <Calendario l={l} />
         {l.nota && <Texto d={2.4} style={{...S.linea, fontSize: 30}}>{l.nota}</Texto>}
@@ -235,7 +268,7 @@ export const LaminaVista: React.FC<{l: Lamina; fondo: string; anio: number}> = (
           {l.filas.map((r, i) => (
             <Texto key={i} d={0.5 + i * 0.4} style={{display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 20,
               fontSize: 54, fontWeight: 900, letterSpacing: '-0.02em', padding: '16px 0', borderBottom: `2px solid ${color}30`,
-              color: r.resaltar ? ACENTO : color}}>
+              color: r.resaltar ? CORAL : color}}>
               <span>{r.texto}</span>
               {r.valor !== undefined && <span style={{fontSize: 30, fontWeight: 850, opacity: 0.9, whiteSpace: 'nowrap'}}>
                 {typeof r.valor === 'number' ? `${fmt(r.valor)} veces` : r.valor}</span>}
@@ -281,11 +314,11 @@ export const LaminaVista: React.FC<{l: Lamina; fondo: string; anio: number}> = (
       break;
     case 'agenda':
       cuerpo = <>
-        <NumeroGrande valor={l.numero} unidad={l.unidad} d={0.4} />
+        <NumeroGrande valor={l.numero} unidad={l.unidad} d={0.4} color={destaca(color)} />
         <div style={{marginTop: 30}}>
           {l.filas.map((r, i) => (
             <Texto key={i} d={1.4 + i * 0.3} style={{display: 'flex', gap: 24, alignItems: 'center', fontSize: 38, fontWeight: 800, marginTop: 14}}>
-              <span style={{background: ACENTO, color: '#141413', borderRadius: 12, padding: '6px 14px', fontSize: 26, fontWeight: 900, minWidth: 150, textAlign: 'center'}}>{r.cuando}</span>
+              <span style={{background: '#7CF2FF', color: '#0B1230', borderRadius: 12, padding: '6px 14px', fontSize: 26, fontWeight: 900, minWidth: 150, textAlign: 'center'}}>{r.cuando}</span>
               {r.que}
             </Texto>
           ))}
@@ -304,14 +337,13 @@ export const LaminaVista: React.FC<{l: Lamina; fondo: string; anio: number}> = (
 
   return (
     <AbsoluteFill style={{background: fondo, color, fontFamily: 'Inter, "SF Pro Display", system-ui, sans-serif', overflow: 'hidden'}}>
-      {/* El contenido se centra en el espacio sobre Clawd: sin huecos muertos al medio. */}
-      <AbsoluteFill style={{transform: `scale(${cam})`, padding: '170px 80px 600px', display: 'flex', flexDirection: 'column', justifyContent: 'center'}}>
+      <AbsoluteFill style={{transform: `scale(${cam})`, transformOrigin: '50% 45%', padding: '150px 75px 0'}}>
         {l.pregunta && <Texto d={0.1} style={S.pregunta}>{l.pregunta}</Texto>}
         {cuerpo}
       </AbsoluteFill>
       {l.clawd && (
         <Clawd accion={l.clawd.accion} acc={l.clawd.acc} color={l.clawd.color} dice={l.clawd.dice}
-          entra={l.tipo === 'familia' ? 2.6 : 0.9} actua={l.tipo === 'rounds' ? 1.45 : l.tipo === 'final' ? 4.6 : 2}
+          entra={l.tipo === 'familia' ? 2.6 : l.tipo === 'intro' ? 2.4 : 0.9} actua={l.tipo === 'rounds' ? 1.45 : l.tipo === 'final' ? 4.6 : l.tipo === 'intro' ? 3.6 : 2}
           ancho={l.tipo === 'familia' ? 260 : 420}
           style={{left: l.tipo === 'final' ? 330 : l.clawd.accion === 'cargar' ? 40 : 90, bottom: 110}} />
       )}
