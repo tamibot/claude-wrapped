@@ -1,0 +1,9 @@
+node_modules
+out/
+# Tus datos personales: nunca al repo
+datos/
+public/wrapped.json
+public/logos/*
+!public/logos/.gitkeep
+GUION.md
+.DS_Store

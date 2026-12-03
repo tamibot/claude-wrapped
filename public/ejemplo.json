@@ -1,0 +1,831 @@
+{
+ "anio": 2026,
+ "nombre": "Ana (ejemplo)",
+ "laminas": [
+  {
+   "tipo": "intro",
+   "comando": "$ claude wrapped --year 2026",
+   "titulo": "Tu 2026 con Claude",
+   "sub": "Todo tu año, en números.",
+   "clawd": {
+    "accion": "saludar",
+    "dice": "Lo revisé todo."
+   }
+  },
+  {
+   "tipo": "numero",
+   "pregunta": "¿Cuánto trabajamos juntos?",
+   "numero": 640,
+   "unidad": "horas",
+   "lineas": [
+    "Son 80 jornadas de 8 horas.",
+    "O ver toda la saga de Harry Potter 32 veces."
+   ],
+   "clawd": {
+    "accion": "cafe",
+    "dice": "Y sin horas extra."
+   }
+  },
+  {
+   "tipo": "barras",
+   "pregunta": "Mes a mes",
+   "titulo": "Octubre, tu mes récord",
+   "orientacion": "vertical",
+   "items": [
+    {
+     "etiqueta": "ene",
+     "valor": 40,
+     "resaltar": false,
+     "mostrarValor": false
+    },
+    {
+     "etiqueta": "feb",
+     "valor": 52,
+     "resaltar": false,
+     "mostrarValor": false
+    },
+    {
+     "etiqueta": "mar",
+     "valor": 80,
+     "resaltar": false,
+     "mostrarValor": false
+    },
+    {
+     "etiqueta": "abr",
+     "valor": 120,
+     "resaltar": false,
+     "mostrarValor": false
+    },
+    {
+     "etiqueta": "may",
+     "valor": 160,
+     "resaltar": false,
+     "mostrarValor": false
+    },
+    {
+     "etiqueta": "jun",
+     "valor": 150,
+     "resaltar": false,
+     "mostrarValor": false
+    },
+    {
+     "etiqueta": "jul",
+     "valor": 170,
+     "resaltar": false,
+     "mostrarValor": false
+    },
+    {
+     "etiqueta": "ago",
+     "valor": 210,
+     "resaltar": false,
+     "mostrarValor": false
+    },
+    {
+     "etiqueta": "sep",
+     "valor": 320,
+     "resaltar": true,
+     "mostrarValor": false
+    },
+    {
+     "etiqueta": "oct",
+     "valor": 410,
+     "resaltar": true,
+     "mostrarValor": true
+    },
+    {
+     "etiqueta": "nov",
+     "valor": 380,
+     "resaltar": true,
+     "mostrarValor": false
+    },
+    {
+     "etiqueta": "dic",
+     "valor": 90,
+     "resaltar": false,
+     "mostrarValor": false
+    }
+   ],
+   "nota": "Contribuciones en GitHub."
+  },
+  {
+   "tipo": "calendario",
+   "pregunta": "Tu racha más larga",
+   "numero": 60,
+   "unidad": "días seguidos",
+   "lineas": [
+    "Desde el 5 de octubre. Y sigue."
+   ],
+   "inicio": "2026-01-01",
+   "dias": [
+    0,
+    0,
+    0,
+    0,
+    8,
+    4,
+    0,
+    1,
+    0,
+    0,
+    0,
+    5,
+    5,
+    0,
+    3,
+    6,
+    0,
+    3,
+    0,
+    0,
+    6,
+    1,
+    2,
+    6,
+    1,
+    1,
+    0,
+    5,
+    0,
+    0,
+    1,
+    2,
+    27,
+    0,
+    1,
+    1,
+    6,
+    3,
+    0,
+    0,
+    0,
+    4,
+    0,
+    0,
+    0,
+    10,
+    6,
+    0,
+    15,
+    2,
+    4,
+    1,
+    0,
+    0,
+    15,
+    0,
+    0,
+    0,
+    2,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    8,
+    25,
+    1,
+    0,
+    1,
+    10,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    4,
+    3,
+    6,
+    8,
+    0,
+    0,
+    13,
+    2,
+    9,
+    12,
+    7,
+    2,
+    22,
+    0,
+    23,
+    0,
+    0,
+    7,
+    0,
+    0,
+    6,
+    18,
+    0,
+    0,
+    0,
+    0,
+    10,
+    5,
+    1,
+    2,
+    10,
+    5,
+    0,
+    0,
+    4,
+    6,
+    0,
+    10,
+    0,
+    14,
+    0,
+    4,
+    3,
+    0,
+    28,
+    0,
+    0,
+    18,
+    4,
+    12,
+    0,
+    1,
+    15,
+    13,
+    0,
+    1,
+    0,
+    3,
+    19,
+    0,
+    6,
+    10,
+    0,
+    0,
+    3,
+    36,
+    9,
+    3,
+    5,
+    3,
+    15,
+    5,
+    0,
+    4,
+    1,
+    0,
+    0,
+    1,
+    4,
+    4,
+    0,
+    26,
+    0,
+    3,
+    0,
+    0,
+    17,
+    16,
+    1,
+    6,
+    27,
+    33,
+    0,
+    11,
+    9,
+    3,
+    5,
+    22,
+    3,
+    0,
+    10,
+    25,
+    5,
+    3,
+    0,
+    0,
+    13,
+    5,
+    10,
+    0,
+    0,
+    48,
+    10,
+    1,
+    2,
+    24,
+    1,
+    0,
+    32,
+    0,
+    12,
+    35,
+    8,
+    0,
+    0,
+    0,
+    1,
+    0,
+    3,
+    13,
+    11,
+    26,
+    10,
+    15,
+    8,
+    23,
+    0,
+    25,
+    6,
+    24,
+    6,
+    0,
+    0,
+    2,
+    23,
+    3,
+    8,
+    2,
+    69,
+    31,
+    5,
+    22,
+    1,
+    30,
+    12,
+    11,
+    12,
+    24,
+    4,
+    12,
+    22,
+    27,
+    14,
+    12,
+    59,
+    1,
+    9,
+    12,
+    3,
+    20,
+    16,
+    52,
+    9,
+    25,
+    13,
+    18,
+    8,
+    6,
+    18,
+    4,
+    12,
+    7,
+    19,
+    4,
+    21,
+    7,
+    0,
+    36,
+    19,
+    13,
+    5,
+    4,
+    0,
+    5,
+    2,
+    1,
+    2,
+    3,
+    16,
+    10,
+    6,
+    69,
+    4,
+    1,
+    5,
+    16,
+    1,
+    2,
+    1,
+    2,
+    1,
+    5,
+    14,
+    69,
+    3,
+    45,
+    57,
+    35,
+    16,
+    1,
+    2,
+    11,
+    6,
+    29,
+    1,
+    4,
+    13,
+    15,
+    7,
+    47,
+    6,
+    3,
+    3,
+    21,
+    11,
+    5,
+    8,
+    7,
+    7,
+    2,
+    24,
+    8,
+    5,
+    36,
+    59,
+    3,
+    14,
+    21,
+    9,
+    2,
+    3,
+    9,
+    16,
+    7,
+    13,
+    48
+   ],
+   "racha": {
+    "desde": "2026-10-05",
+    "hasta": "2026-12-03"
+   },
+   "clawd": {
+    "accion": "trotar",
+    "dice": "Ni los domingos."
+   }
+  },
+  {
+   "tipo": "barras",
+   "pregunta": "Tu mejor hora",
+   "titulo": "10 a 12 de la mañana",
+   "orientacion": "vertical",
+   "items": [
+    {
+     "etiqueta": "0",
+     "valor": 2,
+     "resaltar": false
+    },
+    {
+     "etiqueta": "",
+     "valor": 1,
+     "resaltar": false
+    },
+    {
+     "etiqueta": "",
+     "valor": 1,
+     "resaltar": false
+    },
+    {
+     "etiqueta": "",
+     "valor": 0,
+     "resaltar": false
+    },
+    {
+     "etiqueta": "",
+     "valor": 0,
+     "resaltar": false
+    },
+    {
+     "etiqueta": "",
+     "valor": 0,
+     "resaltar": false
+    },
+    {
+     "etiqueta": "6",
+     "valor": 1,
+     "resaltar": false
+    },
+    {
+     "etiqueta": "",
+     "valor": 4,
+     "resaltar": false
+    },
+    {
+     "etiqueta": "",
+     "valor": 9,
+     "resaltar": false
+    },
+    {
+     "etiqueta": "",
+     "valor": 14,
+     "resaltar": false
+    },
+    {
+     "etiqueta": "",
+     "valor": 20,
+     "resaltar": true
+    },
+    {
+     "etiqueta": "",
+     "valor": 21,
+     "resaltar": true
+    },
+    {
+     "etiqueta": "12",
+     "valor": 12,
+     "resaltar": false
+    },
+    {
+     "etiqueta": "",
+     "valor": 10,
+     "resaltar": false
+    },
+    {
+     "etiqueta": "",
+     "valor": 15,
+     "resaltar": false
+    },
+    {
+     "etiqueta": "",
+     "valor": 16,
+     "resaltar": false
+    },
+    {
+     "etiqueta": "",
+     "valor": 13,
+     "resaltar": false
+    },
+    {
+     "etiqueta": "",
+     "valor": 9,
+     "resaltar": false
+    },
+    {
+     "etiqueta": "18",
+     "valor": 7,
+     "resaltar": false
+    },
+    {
+     "etiqueta": "",
+     "valor": 8,
+     "resaltar": false
+    },
+    {
+     "etiqueta": "",
+     "valor": 9,
+     "resaltar": false
+    },
+    {
+     "etiqueta": "",
+     "valor": 8,
+     "resaltar": false
+    },
+    {
+     "etiqueta": "",
+     "valor": 6,
+     "resaltar": false
+    },
+    {
+     "etiqueta": "",
+     "valor": 4,
+     "resaltar": false
+    }
+   ],
+   "nota": "Y 30 horas de madrugada.",
+   "clawd": {
+    "accion": "dormir"
+   }
+  },
+  {
+   "tipo": "numero",
+   "pregunta": "Tu día más largo",
+   "numero": 12,
+   "unidad": "horas seguidas",
+   "lineas": [
+    "18 de octubre.",
+    "Una tienda en línea nueva, un bot y una migración."
+   ],
+   "clawd": {
+    "accion": "sudar",
+    "dice": "Ese día sí sudé."
+   }
+  },
+  {
+   "tipo": "barras",
+   "pregunta": "¿Para quién trabajamos?",
+   "orientacion": "horizontal",
+   "items": [
+    {
+     "etiqueta": "E-commerce",
+     "valor": 14,
+     "resaltar": true
+    },
+    {
+     "etiqueta": "Salud",
+     "valor": 9
+    },
+    {
+     "etiqueta": "Educación",
+     "valor": 6
+    },
+    {
+     "etiqueta": "ONG",
+     "valor": 2
+    }
+   ],
+   "nota": "Y en todos: automatizaciones, portales y revisiones de código."
+  },
+  {
+   "tipo": "proyectos",
+   "titulo": "Grandes proyectos",
+   "items": [
+    {
+     "titulo": "La mudanza a la nube",
+     "detalle": "De un servidor viejo a uno nuevo, sin apagar nada."
+    },
+    {
+     "titulo": "El bot de ventas",
+     "detalle": "Responde, cotiza y agenda solo."
+    },
+    {
+     "titulo": "La app de reservas",
+     "detalle": "De la idea a producción en un mes."
+    }
+   ],
+   "clawd": {
+    "accion": "cargar",
+    "dice": "Esta caja pesa."
+   }
+  },
+  {
+   "tipo": "logos",
+   "titulo": "Lo que conectamos",
+   "items": [
+    {
+     "nombre": "GitHub"
+    },
+    {
+     "nombre": "n8n"
+    },
+    {
+     "nombre": "Gmail"
+    },
+    {
+     "nombre": "Drive"
+    },
+    {
+     "nombre": "Sheets"
+    },
+    {
+     "nombre": "Postgres"
+    },
+    {
+     "nombre": "Stripe"
+    },
+    {
+     "nombre": "Slack"
+    }
+   ],
+   "clawd": {
+    "accion": "bailar"
+   }
+  },
+  {
+   "tipo": "familia",
+   "titulo": "Armaste una familia",
+   "agentes": [
+    {
+     "nombre": "Lía",
+     "rol": "dirige el equipo",
+     "color": "#D97757",
+     "acc": [
+      "corbata"
+     ]
+    },
+    {
+     "nombre": "Bruno",
+     "rol": "revisa el código",
+     "color": "#7CF2FF",
+     "acc": [
+      "lentes"
+     ]
+    },
+    {
+     "nombre": "Mar",
+     "rol": "lee el correo",
+     "color": "#FFD23F",
+     "acc": [
+      "audifonos"
+     ]
+    },
+    {
+     "nombre": "Teo",
+     "rol": "cuida servidores",
+     "color": "#1ED760",
+     "acc": [
+      "casco"
+     ]
+    }
+   ],
+   "pie": "Y yo, el que los coordina."
+  },
+  {
+   "tipo": "lista",
+   "pregunta": "Tus frases más repetidas",
+   "filas": [
+    {
+     "texto": "«revisa bien»",
+     "valor": 480
+    },
+    {
+     "texto": "«en general»",
+     "valor": 410
+    },
+    {
+     "texto": "«sé autocrítico»",
+     "valor": 120,
+     "resaltar": true
+    },
+    {
+     "texto": "«no te equivoques»",
+     "valor": "la regla de oro",
+     "resaltar": true
+    }
+   ],
+   "clawd": {
+    "accion": "pensar",
+    "dice": "Me las sé."
+   }
+  },
+  {
+   "tipo": "rounds",
+   "titulo": "Cuando no estuvimos de acuerdo",
+   "citas": [
+    "«En el celular se ve mal.»",
+    "«Muy hecho por IA.»",
+    "«No me convence.»",
+    "«Nada que ver.»"
+   ],
+   "cierre": "Ganaste las cuatro.",
+   "clawd": {
+    "accion": "ko"
+   }
+  },
+  {
+   "tipo": "kpis",
+   "pregunta": "Mientras tanto, yo…",
+   "items": [
+    {
+     "valor": 31000,
+     "etiqueta": "comandos"
+    },
+    {
+     "valor": 8200,
+     "etiqueta": "archivos leídos"
+    },
+    {
+     "valor": 5100,
+     "etiqueta": "ediciones"
+    },
+    {
+     "valor": 140,
+     "etiqueta": "ayudantes"
+    }
+   ],
+   "pie": "Hasta 5 trabajando a la vez."
+  },
+  {
+   "tipo": "agenda",
+   "pregunta": "Mientras dormías",
+   "numero": 12,
+   "unidad": "tareas programadas",
+   "filas": [
+    {
+     "cuando": "7:00",
+     "que": "Tu agenda del día"
+    },
+    {
+     "cuando": "LUNES",
+     "que": "El reporte de ventas"
+    },
+    {
+     "cuando": "SIEMPRE",
+     "que": "Avisos si algo se cae"
+    }
+   ],
+   "clawd": {
+    "accion": "linterna"
+   }
+  },
+  {
+   "tipo": "final",
+   "titulo": "La Arquitecta Nocturna",
+   "frase": "«Revisa bien todo.»",
+   "comando": "$ claude --continue 2027",
+   "clawd": {
+    "accion": "chocar",
+    "dice": "¡Choca esa pinza!"
+   }
+  }
+ ]
+}
