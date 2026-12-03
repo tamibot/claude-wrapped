@@ -22,7 +22,7 @@ Campos comunes de toda lámina (todos opcionales):
 |---|---|---|
 | `intro` | portada | `titulo` (`\n` parte la línea; la segunda va en coral), `sub`, `comando` (se escribe en verde) |
 | `numero` | horas, día más largo | `numero`, `unidad`, `lineas[]` |
-| `barras` | mes a mes, hora del día, sectores | `orientacion` (`vertical`/`horizontal`), `items[{etiqueta, valor, resaltar, mostrarValor}]`, `titulo`, `nota` |
+| `barras` | mes a mes, hora del día, sectores | `orientacion` (`vertical`/`horizontal`), `items[{etiqueta, valor, resaltar, mostrarValor}]`, `titulo`, `nota`, `chips[]` (fichas arriba: «¿Qué hicimos?») |
 | `calendario` | racha | `numero`, `unidad`, `lineas[]`, `inicio` (YYYY-MM-DD), `dias[]` (un número por día), `racha{desde,hasta}`, `nota` |
 | `lista` | frases | `filas[{texto, valor, resaltar}]` (`valor` número → «N veces»; texto → tal cual), `titulo`, `pie` |
 | `proyectos` | grandes proyectos | `titulo`, `items[{titulo, detalle}]` (3 ideal) |
@@ -42,9 +42,9 @@ Campos comunes de toda lámina (todos opcionales):
 | Racha | `github.racha_actual` / `racha_mas_larga` + `github.calendario` |
 | Mejor hora | `claude.horas_por_hora_del_dia`, `horas_de_madrugada_0_a_6` |
 | Día más largo | `claude.dia_mas_largo` (fecha y horas) + memoria/commits de ese día para describir qué se hizo |
-| Sectores | `github.repos` + `repos_locales`, clasificados a mano |
+| ¿Qué hicimos? / ¿Para quién? | `chips`: tipos de trabajo; barras: `github.repos_del_anio` clasificados uno por uno por rubro del cliente |
 | Proyectos | memoria + repos con más commits |
-| Herramientas | `claude.servidores_mcp_usados`, `skills`, repos |
+| Herramientas | `claude.servidores_mcp_usados`, `skills`, repos, memoria. Sólo las que aparezcan en alguna fuente |
 | Familia | `claude.agentes`, memoria |
 | Frases | `claude.frases_candidatas` + lo que pida la persona |
 | Rounds | `claude.desacuerdos_candidatos` |

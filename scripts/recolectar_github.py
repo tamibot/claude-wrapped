@@ -3,8 +3,9 @@
 
     python3 scripts/recolectar_github.py [--anio 2026]
 
-Necesita `gh` con sesión (`gh auth login`, lo haces tú). Hace UNA sola consulta GraphQL
-(calendario de contribuciones + commits por repo), muy por debajo de cualquier límite.
+Necesita `gh` con sesión (`gh auth login`, lo haces tú). Hace una consulta GraphQL (calendario de
+contribuciones + commits por repo) y un `gh repo list` por cuenta y organización (todos los repos con
+cambios en el año, también los privados, para clasificar sectores sin inventar). Pocos requests en total.
 Además cuenta tus commits del año en las carpetas donde trabajaste con Claude (git local, sin red).
 """
 import argparse, collections, datetime as dt, json, subprocess
@@ -72,6 +73,26 @@ else:
                   for x in sorted(c['commitContributionsByRepository'], key=lambda x: -x['contributions']['totalCount'])],
     })
 
+# Todos los repos con push en el año, de tu cuenta y tus organizaciones (incluye privados).
+# El calendario de contribuciones a veces no muestra los privados: esta lista es la base para
+# «¿Para quién?» y «¿Qué hicimos?». Uno por dueño, secuencial.
+def repo_list(dueno):
+    r = subprocess.run(['gh', 'repo', 'list', dueno, '--limit', '1000', '--json', 'nameWithOwner,description,pushedAt,isPrivate,isFork'],
+                       capture_output=True, text=True)
+    return json.loads(r.stdout) if r.returncode == 0 and r.stdout.strip() else []
+
+if out.get('usuario'):
+    duenos = [out['usuario']]
+    r = subprocess.run(['gh', 'api', 'user/orgs', '-q', '.[].login'], capture_output=True, text=True)
+    duenos += [x for x in r.stdout.split() if x]
+    vistos = {}
+    for d in duenos:
+        for x in repo_list(d):
+            if x['pushedAt'][:4] >= str(a.anio) and not x['isFork']:
+                vistos[x['nameWithOwner']] = {'repo': x['nameWithOwner'], 'descripcion': x['description'],
+                                              'privado': x['isPrivate'], 'ultimo_push': x['pushedAt'][:10]}
+    out['repos_del_anio'] = sorted(vistos.values(), key=lambda x: x['ultimo_push'], reverse=True)
+
 # repos locales donde trabajaste con Claude
 locales = []
 try:
@@ -106,4 +127,4 @@ out['repos_locales'] = sorted(locales, key=lambda x: -x['commits'])
 
 Path(a.out).parent.mkdir(parents=True, exist_ok=True)
 json.dump(out, open(a.out, 'w'), ensure_ascii=False, indent=1)
-print(a.out + ':', out.get('error') or f"{out['total_contribuciones']} contribuciones · racha {out['racha_mas_larga']['dias']} · {len(out['repos'])} repos · {len(locales)} repos locales")
+print(a.out + ':', out.get('error') or f"{out['total_contribuciones']} contribuciones · racha {out['racha_mas_larga']['dias']} · {len(out['repos'])} repos con commits · {len(out.get('repos_del_anio', []))} repos con cambios en el año · {len(locales)} repos locales")

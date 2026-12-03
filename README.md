@@ -1,6 +1,6 @@
 # Claude Wrapped
 
-Tu año con Claude Code en un video vertical de ~105 segundos, estilo «wrapped» de Spotify:
+Tu año con Claude Code en un video vertical de ~90 segundos, estilo «wrapped» de Spotify:
 horas trabajadas, mes a mes, racha, tu mejor hora, tus frases más repetidas, los proyectos grandes,
 las herramientas que conectaste, tu familia de agentes… con **Clawd** (el cangrejito de Claude Code)
 haciendo algo distinto en cada lámina.
@@ -27,7 +27,7 @@ En Windows: `winget install OpenJS.NodeJS Gyan.FFmpeg GitHub.cli Python.Python.3
 ## Uso
 
 ```bash
-git clone https://github.com/<tu-usuario>/claude-wrapped.git
+git clone https://github.com/tamibot/claude-wrapped.git
 cd claude-wrapped
 claude
 ```
@@ -47,7 +47,8 @@ Claude va a:
 4. **Proponerte un guion** (`GUION.md`) con cada número y su fuente. Lo ajustas a tu gusto.
 5. **Renderizar** `out/mi-wrapped.mp4` con música hecha por código (sin licencias).
 
-¿Quieres verlo antes con datos de mentira? `npm install && npm run studio` (usa `public/ejemplo.json`).
+¿Quieres verlo antes? `npm install && npm run studio` usa `public/ejemplo.json`: una persona ficticia
+(«Ana») con datos inventados a propósito. Tu video sale sólo de tus datos.
 
 ## Hacerlo a mano
 
@@ -96,6 +97,6 @@ referencias/
 ## Personalizar
 
 - **Colores:** `paleta` en `public/wrapped.json`, o `fondo` por lámina.
-- **Duración:** `CARD_S` en `src/anim.ts` (si la cambias, también `CARD` en `scripts/musica.py`).
+- **Duración:** `CARD_S` en `src/anim.ts` (6 s por lámina); `render.sh` ajusta la música sola.
 - **Nuevas acciones de Clawd:** agrega un `case` en `src/Clawd.tsx`.
 - **Nuevo tipo de lámina:** agrégalo a `src/tipos.ts` y su diseño en `src/Laminas.tsx`.

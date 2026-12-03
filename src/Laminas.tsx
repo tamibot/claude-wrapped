@@ -2,7 +2,7 @@
 import React from 'react';
 import {AbsoluteFill, Img, staticFile, useVideoConfig, interpolate, Easing} from 'remotion';
 import {Clawd, type Accion} from './Clawd';
-import {acercar, clamp, contar, crecer, fmt, mascara, pop, subir, tinta, useFrame} from './anim';
+import {CARD_S, acercar, clamp, contar, crecer, fmt, mascara, pop, subir, tinta, useFrame} from './anim';
 import type {Lamina} from './tipos';
 
 const ACENTO = '#FFD23F';
@@ -36,7 +36,7 @@ const NumeroGrande: React.FC<{valor: number; unidad: string; d?: number; color?:
 /** El color del récord: lima sobre fondo oscuro, tinta sobre claro. */
 const destaca = (tinta: string) => (tinta === '#ffffff' ? LIMA : '#141413');
 
-const Barras: React.FC<{l: Extract<Lamina, {tipo: 'barras'}>; color: string}> = ({l, color}) => {
+const Barras: React.FC<{l: Extract<Lamina, {tipo: 'barras'}>; color: string; desde?: number}> = ({l, color, desde = 0.7}) => {
   const f = useFrame();
   const {fps} = useVideoConfig();
   const max = Math.max(...l.items.map((i) => i.valor));
@@ -44,7 +44,7 @@ const Barras: React.FC<{l: Extract<Lamina, {tipo: 'barras'}>; color: string}> = 
     return (
       <div style={{display: 'flex', alignItems: 'flex-end', gap: 12, height: 620, marginTop: 50}}>
         {l.items.map((it, i) => {
-          const p = crecer(f, fps, 0.7 + i * 0.07);
+          const p = crecer(f, fps, desde + i * 0.07);
           return (
             <div key={i} style={{flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', height: '100%', justifyContent: 'flex-end'}}>
               {it.mostrarValor && <div style={{fontSize: 30, fontWeight: 900, opacity: p, marginBottom: 8}}>{fmt(it.valor)}</div>}
@@ -58,12 +58,12 @@ const Barras: React.FC<{l: Extract<Lamina, {tipo: 'barras'}>; color: string}> = 
     );
   }
   return (
-    <div style={{marginTop: 50}}>
+    <div style={{marginTop: l.chips ? 28 : 50}}>
       {l.items.map((it, i) => {
-        const d = 0.7 + i * 0.18;
+        const d = desde + i * 0.18;
         const p = crecer(f, fps, d);
         return (
-          <div key={i} style={{marginBottom: 26, ...subir(f, fps, d)}}>
+          <div key={i} style={{marginBottom: l.chips ? 14 : 26, ...subir(f, fps, d)}}>
             <div style={{display: 'flex', justifyContent: 'space-between', fontSize: 40, fontWeight: 900}}>
               <span>{it.etiqueta}</span><span style={{fontVariantNumeric: 'tabular-nums'}}>{fmt(Math.round(it.valor * p))}</span>
             </div>
@@ -249,7 +249,7 @@ export const LaminaVista: React.FC<{l: Lamina; fondo: string; anio: number}> = (
   const cl = l.clawd ?? {accion: CLAWD_POR_TIPO[l.tipo]};
   const barra = color === '#ffffff' ? '#ffffff' : '#141413';
   // Cámara: un acercamiento lento durante toda la lámina (de 1,035 a 1).
-  const cam = interpolate(f, [0, 7 * fps], [1.035, 1], clamp);
+  const cam = interpolate(f, [0, CARD_S * fps], [1.035, 1], clamp);
 
   let cuerpo: React.ReactNode = null;
   switch (l.tipo) {
@@ -270,9 +270,17 @@ export const LaminaVista: React.FC<{l: Lamina; fondo: string; anio: number}> = (
       break;
     case 'barras':
       cuerpo = <>
-        {l.titulo && <Texto d={0.3} tipo="mascara" style={S.titulo}>{l.titulo}</Texto>}
-        <Barras l={l} color={barra} />
-        {l.nota && <Texto d={2.2} style={S.linea}>{l.nota}</Texto>}
+        {l.chips && (
+          <div style={{display: 'flex', flexWrap: 'wrap', gap: 18, marginTop: 30}}>
+            {l.chips.map((c, i) => (
+              <div key={i} style={{...pop(f, fps, 0.35 + i * 0.15), background: '#fff', color: '#141413', border: '6px solid #141413',
+                borderRadius: 999, padding: '16px 34px', fontSize: 46, fontWeight: 850}}>{c}</div>
+            ))}
+          </div>
+        )}
+        {l.titulo && <Texto d={l.chips ? 1.5 : 0.3} tipo="mascara" style={{...S.titulo, ...(l.chips ? {fontSize: 70, marginTop: 60} : {})}}>{l.titulo}</Texto>}
+        <Barras l={l} color={barra} desde={l.chips ? 1.8 : 0.7} />
+        {l.nota && <Texto d={l.chips ? 3.2 : 2.2} style={{...S.linea, ...(l.chips ? {fontSize: 32, opacity: 0.8} : {})}}>{l.nota}</Texto>}
       </>;
       break;
     case 'calendario':
@@ -374,7 +382,7 @@ export const LaminaVista: React.FC<{l: Lamina; fondo: string; anio: number}> = (
           // llega (1,05 s) antes de actuar; en rounds aterriza temprano para recibir el primer golpe a 1,45 s
           entra={l.tipo === 'familia' ? 2.4 : l.tipo === 'intro' ? 2.4 : l.tipo === 'rounds' ? 0.2 : 0.9}
           actua={l.tipo === 'rounds' ? 1.45 : l.tipo === 'final' ? 4.6 : l.tipo === 'intro' ? 3.6 : l.tipo === 'familia' ? 3.6 : 2.1}
-          ancho={l.tipo === 'final' ? 500 : l.tipo === 'familia' ? 380 : 560}
+          ancho={l.tipo === 'final' ? 500 : l.tipo === 'familia' ? 380 : l.tipo === 'barras' && l.chips ? 460 : 560}
           style={{left: l.tipo === 'final' ? 290 : cl.accion === 'cargar' ? 40 : 90, bottom: 110}} />
       )}
       {l.tipo === 'final' && <Confeti desde={2.6} />}

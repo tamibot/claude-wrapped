@@ -7,7 +7,7 @@ import {Easing, interpolate, useCurrentFrame} from 'remotion';
 export const Desfase = React.createContext(0);
 export const useFrame = () => useCurrentFrame() - React.useContext(Desfase);
 
-export const CARD_S = 7; // segundos por lámina
+export const CARD_S = 6; // segundos por lámina (con 7 se sentía lento). Si cambias esto, render.sh lo pasa a la música
 export const TRANS_S = 0.5; // solape de la transición
 
 export const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;

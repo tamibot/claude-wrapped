@@ -619,35 +619,46 @@
   },
   {
    "tipo": "barras",
-   "pregunta": "¿Para quién trabajamos?",
+   "pregunta": "¿Qué hicimos?",
    "orientacion": "horizontal",
    "items": [
     {
-     "etiqueta": "E-commerce",
+     "etiqueta": "Inmobiliario",
      "valor": 14,
      "resaltar": true
     },
     {
-     "etiqueta": "Salud",
+     "etiqueta": "Educación",
      "valor": 9
     },
     {
-     "etiqueta": "Educación",
+     "etiqueta": "Salud",
      "valor": 6
+    },
+    {
+     "etiqueta": "E-commerce",
+     "valor": 4
     },
     {
      "etiqueta": "ONG",
      "valor": 2
     }
    ],
-   "nota": "Y en todos: automatizaciones, portales y revisiones de código.",
+   "nota": "Repos con actividad en 2026, por rubro del cliente.",
    "clawd": {
     "accion": "saltar",
     "acc": [
      "casco"
     ],
     "dice": "Y siempre hay uno más."
-   }
+   },
+   "chips": [
+    "automatizaciones",
+    "portales web",
+    "integraciones",
+    "revisiones de código"
+   ],
+   "titulo": "¿Para quién?"
   },
   {
    "tipo": "proyectos",

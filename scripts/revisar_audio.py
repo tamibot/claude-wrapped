@@ -16,8 +16,9 @@ ap = argparse.ArgumentParser()
 ap.add_argument('video')
 ap.add_argument('--laminas', type=int, required=True)
 ap.add_argument('--rounds', type=int, default=-1)
+ap.add_argument('--card', type=float, default=6.0, help='segundos por lámina')
 a = ap.parse_args()
-CARD, SR = 7.0, 48000
+CARD, SR = a.card, 48000
 mal = []
 
 r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', a.video, '-map', '0:a', '-af', 'ebur128=peak=true', '-f', 'null', '-'],

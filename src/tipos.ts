@@ -21,7 +21,9 @@ export type Lamina = Base & (
   | {tipo: 'intro'; titulo: string; sub?: string; comando?: string}
   | {tipo: 'numero'; numero: number; unidad: string; lineas?: string[]}
   | {tipo: 'barras'; titulo?: string; orientacion: 'vertical' | 'horizontal';
-      items: {etiqueta: string; valor: number; resaltar?: boolean; mostrarValor?: boolean}[]; nota?: string}
+      items: {etiqueta: string; valor: number; resaltar?: boolean; mostrarValor?: boolean}[]; nota?: string;
+      /** Fichas arriba de las barras: «¿Qué hicimos?» → automatizaciones, portales… (luego `titulo`: «¿Para quién?») */
+      chips?: string[]}
   | {tipo: 'calendario'; numero: number; unidad: string; lineas?: string[];
       /** primer día del arreglo `dias` (YYYY-MM-DD) */ inicio: string; dias: number[];
       racha?: {desde: string; hasta: string}; nota?: string}

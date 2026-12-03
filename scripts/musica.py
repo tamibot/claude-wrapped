@@ -1,5 +1,5 @@
-"""Pista del wrapped hecha con código (sin APIs ni licencias): 137,14 BPM, así cada lámina de 7 s son
-4 compases exactos y los cortes caen en el tiempo fuerte.
+"""Pista del wrapped hecha con código (sin APIs ni licencias): cada lámina son 4 compases exactos
+(láminas de 6 s → 160 BPM), así los cortes caen en el tiempo fuerte.
 
     python3 scripts/musica.py --laminas 15 --rounds 11 --out out/musica.wav
 
@@ -16,8 +16,9 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--laminas', type=int, default=15)
 ap.add_argument('--rounds', type=int, default=-1, help='índice (desde 0) de la lámina de rounds')
 ap.add_argument('--out', default='out/musica.wav')
+ap.add_argument('--card', type=float, default=6.0, help='segundos por lámina (CARD_S de src/anim.ts)')
 A = ap.parse_args()
-SR, CARD, N_CARDS = 48000, 7.0, A.laminas
+SR, CARD, N_CARDS = 48000, A.card, A.laminas
 DUR = CARD * N_CARDS
 BEAT = CARD / 16
 rng = np.random.default_rng(7)
@@ -78,7 +79,7 @@ for c in range(N_CARDS):
             continue
         for k in range(4):
             tk = tb + k * BEAT
-            if c != A.rounds or k == 0:                 # en las peleas, el bombo deja lugar a los golpes
+            if c != A.rounds:                           # en las peleas no hay bombo: los golpes son el ritmo
                 add(kick(), tk, .9)
             if k in (1, 3) and c != A.rounds:
                 add(clap(), tk, .35)

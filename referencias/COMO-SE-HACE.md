@@ -1,6 +1,6 @@
 # Cómo se hizo el video original (y qué aprendimos)
 
-Este repo salió de un wrapped hecho a mano para una persona real, en seis versiones. Aquí está el
+Este repo salió de un wrapped hecho a mano para una persona real, en ocho versiones. Aquí está el
 proceso y cada corrección que pidió, para que tu video salga bien a la primera.
 
 ## El proceso
@@ -30,6 +30,13 @@ proceso y cada corrección que pidió, para que tu video salga bien a la primera
 | «Agrega mis frases: no te equivoques, sé autocrítico» | La persona sabe qué frases la representan; pregúntale. Si una sale pocas veces, muéstrala sin número («la regla de oro»). |
 | «Mejora los ejemplos de desacuerdo y la animación» | Citas reales y cortas que entran como golpes; Clawd recibe cada uno y queda KO. Los golpes van sincronizados con la música. |
 | «Mientras tanto: cuántos agentes en paralelo y cuántas horas» | Si un dato es parcial, dilo («al menos 44 horas»). |
+| «Para quién: es más inmobiliarias… te lo estás inventando» | Los sectores salen de **todos** los repos con cambios en el año (`repos_del_anio`, incluye privados), clasificados uno por uno por el rubro del cliente. Si un repo no se entiende, se lee su README o se deja fuera; nunca se adivina. |
+| «Arriba qué hicimos, abajo para quién» | Lámina `barras` con `chips` (automatizaciones, portales…) y debajo la lista por rubro. |
+| «Nunca conectamos Stripe» | Cada logo de «Lo que conectamos» tiene que aparecer en sus repos, su portal o su memoria. Más logos sólo si son reales. |
+| «Pon el ícono de GitHub en las contribuciones» | `"icono": "github"` en mes a mes y en la racha. |
+| «Todas las láminas deben tener a Clawd» | Si a una lámina le falta, sale el de su tipo, siempre con una frase. |
+| «Que salte con sus patitas, no lo partas» | Cuando Clawd salta se mueve entero (cuerpo y patas), nunca el cuerpo solo. |
+| «Hazlo un poco más rápido» | Láminas de 6 s (antes 7): ~90 s en total. La música se recalcula sola para que cada lámina siga siendo 4 compases. |
 
 ## Lo que salió mal y cómo se arregló
 
@@ -37,10 +44,18 @@ proceso y cada corrección que pidió, para que tu video salga bien a la primera
 - **Burbujas de diálogo lejos de Clawd** → la burbuja nace de Clawd, no de una posición fija.
 - **Clawd KO saliéndose de la pantalla** → la caída rota hacia arriba, no hacia el borde.
 - **Cosas latiendo en bucle** → se ve barato. Toda animación termina y queda quieta.
-- **El haz de la linterna gris** → color cálido claro (`#FFE9A8`) con 50 % de opacidad.
+- **El haz de la linterna gris** → amarillo claro (`#FFF3B0`) al 80 %.
+- **«Se ve borroso»** → era el borrador a media resolución. El borrador sólo sirve para revisar tiempos;
+  lo que se entrega es el render completo (JPEG 100, crf 16). Revisa un recorte del MP4 a tamaño real.
+- **Transiciones invisibles, todo «desfasado»** → la lámina nueva no se dibujaba mientras entraba y
+  aparecía de golpe. Ahora cada lámina se pinta durante su transición (`Desfase` en `src/anim.ts`).
+- **Burbujas tapando texto o saliendo antes que Clawd** → la burbuja sale después de que aterriza, sube
+  si lleva gorro, y en la pelea sale después del KO.
+- **Confundir el ejemplo con los datos reales** → al mostrar un render con `ejemplo.json`, dilo. Los
+  datos de ejemplo son inventados a propósito; los tuyos no pueden serlo.
 - **Música sin escuchar** → la pista se genera por código con el mismo tempo que las láminas
-  (137,14 BPM = 4 compases por lámina de 7 s), así los cortes caen en el tiempo fuerte. Igual,
-  escúchala antes de publicar.
+  (4 compases por lámina: 160 BPM con láminas de 6 s), así los cortes caen en el tiempo fuerte.
+  `revisar_audio.py` comprueba volumen y golpes; igual, escúchala antes de publicar.
 
 ## Números: medidos, declarados y aproximados
 
@@ -49,3 +64,4 @@ Siempre separa las tres cosas en el guion:
 - **Medido**: sale de un script y se puede repetir (horas en esta máquina, contribuciones).
 - **Declarado**: lo dijo la persona (por ejemplo, horas sumando otra computadora).
 - **Aproximado**: requirió criterio (clasificar repos por sector, horas de ayudantes que dejaron registro).
+- **Inventado**: nunca. Si no hay fuente, la lámina cambia o se quita.

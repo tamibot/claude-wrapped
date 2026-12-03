@@ -15,15 +15,16 @@ done
 
 DATA=public/wrapped.json; [ -f "$DATA" ] || DATA=public/ejemplo.json
 read -r N R < <(python3 -c "import json;t=[l['tipo'] for l in json.load(open('$DATA'))['laminas']];print(len(t), t.index('rounds') if 'rounds' in t else -1)")
-echo "Datos: $DATA · $N láminas · $((N * 7)) s"
+CARD=$(sed -n 's/^export const CARD_S = \([0-9.]*\).*/\1/p' src/anim.ts)   # segundos por lámina
+echo "Datos: $DATA · $N láminas de $CARD s"
 
 EXTRA=(--crf 16 --x264-preset slow)
 [ "${1:-}" = "--borrador" ] && EXTRA=(--crf 28 --scale 0.5)
 
 npx remotion render Wrapped out/video-mudo.mp4 --codec h264 "${EXTRA[@]}" --log error
-"$PY" scripts/musica.py --laminas "$N" --rounds "$R" --out out/musica.wav
+"$PY" scripts/musica.py --laminas "$N" --rounds "$R" --card "$CARD" --out out/musica.wav
 ffmpeg -y -loglevel error -i out/video-mudo.mp4 -i out/musica.wav -map 0:v -map 1:a -c:v copy \
   -af loudnorm=I=-14:TP=-1.5 -ar 48000 -c:a aac -b:a 256k -shortest -movflags +faststart out/mi-wrapped.mp4
 rm -f out/video-mudo.mp4
-"$PY" scripts/revisar_audio.py out/mi-wrapped.mp4 --laminas "$N" --rounds "$R" || echo "Revisa el audio antes de publicar."
+"$PY" scripts/revisar_audio.py out/mi-wrapped.mp4 --laminas "$N" --rounds "$R" --card "$CARD" || echo "Revisa el audio antes de publicar."
 echo "Listo: out/mi-wrapped.mp4"
