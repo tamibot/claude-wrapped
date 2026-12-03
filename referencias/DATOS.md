@@ -29,4 +29,4 @@ Una consulta GraphQL con `gh` (tu sesión) + `git log` local.
 | `por_mes`, `total_contribuciones`, `calendario` | `contributionCalendar` de GitHub, hasta hoy | igual que tu perfil: incluye privados sólo si tienes activadas las contribuciones privadas |
 | `racha_mas_larga`, `racha_actual` | días seguidos con contribuciones | |
 | `repos` | top 100 por commits del año, con descripción y lenguaje | privados aparecen: no muestres sus nombres |
-| `repos_locales` | repos git de las carpetas donde usaste Claude: tus commits del año y los últimos mensajes | tope de 30 s por repo (carpetas en iCloud pueden tardar) |
+| `repos_locales` | repos git de las carpetas donde usaste Claude: tus commits del año (todas las ramas), los últimos mensajes y la ruta del README | 8 repos a la vez, tope de 30 s por repo (carpetas en iCloud pueden tardar) |

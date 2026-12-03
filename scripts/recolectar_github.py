@@ -8,6 +8,7 @@ Necesita `gh` con sesión (`gh auth login`, lo haces tú). Hace UNA sola consult
 Además cuenta tus commits del año en las carpetas donde trabajaste con Claude (git local, sin red).
 """
 import argparse, collections, datetime as dt, json, subprocess
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ap = argparse.ArgumentParser()
@@ -85,17 +86,22 @@ def git(*args):
         return ''
 
 
-vistos = set()
-for cdir in carpetas:
-    top = git('-C', cdir, 'rev-parse', '--show-toplevel').strip()
-    if not top or top in vistos:
-        continue
-    vistos.add(top)
+def raiz(cdir):
+    return git('-C', cdir, 'rev-parse', '--show-toplevel').strip() if Path(cdir).is_dir() else ''
+
+
+def commits(top):
     yo = git('-C', top, 'config', 'user.email').strip()
-    log = git('-C', top, 'log', '--all', f'--since={a.anio}-01-01', f'--until={a.anio}-12-31',
+    log = git('-C', top, 'log', '--branches', f'--since={a.anio}-01-01', f'--until={a.anio}-12-31',
               '--pretty=%s', *([f'--author={yo}'] if yo else [])).splitlines()
-    if log:
-        locales.append({'carpeta': top, 'commits': len(log), 'ultimos_mensajes': log[:8]})
+    readme = next((str(r) for r in Path(top).glob('README*')), None)
+    return {'carpeta': top, 'commits': len(log), 'ultimos_mensajes': log[:8], 'readme': readme}
+
+
+# git local no tiene límite de tasa: 8 a la vez acorta mucho las carpetas en iCloud
+with ThreadPoolExecutor(8) as ex:
+    tops = sorted({t for t in ex.map(raiz, carpetas) if t})
+    locales = [r for r in ex.map(commits, tops) if r['commits']]
 out['repos_locales'] = sorted(locales, key=lambda x: -x['commits'])
 
 Path(a.out).parent.mkdir(parents=True, exist_ok=True)

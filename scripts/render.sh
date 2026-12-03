@@ -25,4 +25,5 @@ npx remotion render Wrapped out/video-mudo.mp4 --codec h264 "${EXTRA[@]}" --log 
 ffmpeg -y -loglevel error -i out/video-mudo.mp4 -i out/musica.wav -map 0:v -map 1:a -c:v copy \
   -af loudnorm=I=-14:TP=-1.5 -ar 48000 -c:a aac -b:a 256k -shortest -movflags +faststart out/mi-wrapped.mp4
 rm -f out/video-mudo.mp4
+"$PY" scripts/revisar_audio.py out/mi-wrapped.mp4 --laminas "$N" --rounds "$R" || echo "Revisa el audio antes de publicar."
 echo "Listo: out/mi-wrapped.mp4"

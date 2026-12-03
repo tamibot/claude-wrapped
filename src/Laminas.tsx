@@ -7,11 +7,11 @@ import type {Lamina} from './tipos';
 
 const ACENTO = '#FFD23F';
 const S: Record<string, React.CSSProperties> = {
-  pregunta: {fontSize: 44, fontWeight: 800, opacity: 0.85, letterSpacing: '-0.01em'},
-  titulo: {fontSize: 92, fontWeight: 900, lineHeight: 0.98, letterSpacing: '-0.035em', marginTop: 18},
+  pregunta: {fontSize: 48, fontWeight: 800, opacity: 0.85, letterSpacing: '-0.01em'},
+  titulo: {fontSize: 104, fontWeight: 900, lineHeight: 0.98, letterSpacing: '-0.035em', marginTop: 18},
   grande: {fontSize: 250, fontWeight: 900, lineHeight: 0.9, letterSpacing: '-0.05em', fontVariantNumeric: 'tabular-nums'},
   unidad: {fontSize: 70, fontWeight: 900, letterSpacing: '-0.03em'},
-  linea: {fontSize: 40, fontWeight: 700, lineHeight: 1.25, marginTop: 18, opacity: 0.92},
+  linea: {fontSize: 46, fontWeight: 700, lineHeight: 1.25, marginTop: 18, opacity: 0.92},
 };
 
 const Texto: React.FC<{d: number; style?: React.CSSProperties; children: React.ReactNode; tipo?: 'subir' | 'mascara'}> = ({d, style, children, tipo = 'subir'}) => {
@@ -304,7 +304,8 @@ export const LaminaVista: React.FC<{l: Lamina; fondo: string; anio: number}> = (
 
   return (
     <AbsoluteFill style={{background: fondo, color, fontFamily: 'Inter, "SF Pro Display", system-ui, sans-serif', overflow: 'hidden'}}>
-      <AbsoluteFill style={{transform: `scale(${cam})`, padding: '170px 80px 0'}}>
+      {/* El contenido se centra en el espacio sobre Clawd: sin huecos muertos al medio. */}
+      <AbsoluteFill style={{transform: `scale(${cam})`, padding: '170px 80px 600px', display: 'flex', flexDirection: 'column', justifyContent: 'center'}}>
         {l.pregunta && <Texto d={0.1} style={S.pregunta}>{l.pregunta}</Texto>}
         {cuerpo}
       </AbsoluteFill>

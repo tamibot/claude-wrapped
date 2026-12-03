@@ -100,6 +100,15 @@ for f in CL.glob('projects/*/*.jsonl'):
 
 # --- horas activas (tiempo de reloj, sin doble conteo)
 momentos.sort()
+
+
+def horas_con_pausa(minutos):
+    lim = dt.timedelta(minutes=minutos)
+    return sum((y - x).total_seconds() for x, y in zip(momentos, momentos[1:]) if y - x <= lim and x.date() == y.date()) / 3600
+
+
+# las horas dependen de cuánta pausa se tolera: se da el rango para elegir con criterio
+horas_segun_pausa = {m: round(horas_con_pausa(m), 1) for m in (5, 10, 15, 30)}
 pausa = dt.timedelta(minutes=a.pausa)
 por_dia, por_mes, por_hora = collections.Counter(), collections.Counter(), collections.Counter()
 madrugada = 0.0
@@ -129,21 +138,43 @@ for d_ in dias:
 dia_largo = max(por_dia.items(), key=lambda kv: kv[1]) if por_dia else (None, 0)
 
 # --- frases que más repites (n-gramas de 2 a 4 palabras)
+# Fuera rutas, URLs, código y nombres de archivo: no son frases tuyas.
+RUIDO = re.compile(r"https?://\S+|`[^`]*`|\S*[/\\]\S+|\S+\.[a-z0-9]{1,5}\b|\S+@\S+")
 grams = collections.Counter()
 for _, tx in msgs:
-    w = re.findall(r"[a-zñ]+", norm(tx))
+    w = re.findall(r"[a-zñ]+", RUIDO.sub(' ', norm(tx)))
     vistos = set()
     for n in (2, 3, 4):
         for i in range(len(w) - n + 1):
             g = tuple(w[i:i + n])
-            if all(x in STOP for x in g) or g in vistos:
+            # una frase no termina en palabra vacía («todo lo», «debes de») ni es sólo palabras vacías
+            if g[-1] in STOP or all(x in STOP for x in g) or g in vistos:
                 continue
             vistos.add(g)
             grams[' '.join(g)] += 1
+# Si «o algo similar» sale casi tanto como «algo similar», queda sólo la versión larga.
+top = grams.most_common(400)
+frases = []
+for g, c in top:
+    if any(g in h and g != h and ch >= 0.75 * c for h, ch in top):
+        continue
+    frases.append([g, c])
 
 # --- desacuerdos: mensajes cortos que corrigen o rechazan
-RECHAZO = re.compile(r"^(no[ ,.]|nada que ver|no me gusta|no es|esta mal|se ve mal|no funciona|otra vez|sigue igual|horrible|feo)|(no me gusta|nada que ver|se ve (muy )?(mal|feo)|no me convence|no me genera)", re.I)
-desacuerdos = list(dict.fromkeys(tx for _, tx in msgs if len(tx) < 120 and RECHAZO.search(norm(tx))))
+# Puntaje: rechazos de gusto o de resultado suman; preguntas y pedidos técnicos restan.
+SUMA = [r"nada que ver", r"no me gusta", r"no me convence", r"no me genera", r"se ve (muy |demasiado )?(mal|feo|raro|pobre|simple|generico)",
+        r"demasiado", r"hecho por ia", r"sigue igual", r"otra vez", r"no es lo que", r"horrible", r"\bfeo\b", r"fatal",
+        r"no se (ve|entiende|lee)", r"no sirve", r"aburrid", r"^no[ ,.!]"]
+RESTA = [r"\?", r"\.env|credencial|token|clave|password", r"archivo|carpeta|servidor|deploy|sql|tabla|columna"]
+
+
+def puntaje(tx):
+    n = norm(tx)
+    return sum(2 if i < len(SUMA) - 1 else 1 for i, r in enumerate(SUMA) if re.search(r, n)) - sum(2 for r in RESTA if re.search(r, n))
+
+
+cand = {tx.strip(): puntaje(tx) for _, tx in msgs if 12 <= len(tx) <= 110}
+desacuerdos = [tx for tx, p in sorted(cand.items(), key=lambda kv: -kv[1]) if p >= 2]
 
 # --- ayudantes (subagentes): cuántos, horas y máximo a la vez
 eventos, horas_ayud, n_ayud = [], 0.0, 0
@@ -203,6 +234,7 @@ except Exception:
 out = {
     'anio': a.anio,
     'horas_activas': round(total, 1),
+    'horas_segun_pausa_min': horas_segun_pausa,
     'nota_horas': f'tiempo de reloj con mensajes a menos de {a.pausa:g} min; sólo esta máquina',
     'sesiones': len(sesiones),
     'mensajes_tuyos': len(msgs),
@@ -218,8 +250,8 @@ out = {
     'servidores_mcp_configurados': mcp_conf,
     'ayudantes': {'cantidad_con_registro': n_ayud, 'horas': round(horas_ayud, 1), 'max_a_la_vez': max_par},
     'proyectos_por_mensajes': [{'carpeta': k, 'mensajes': v} for k, v in proyectos.most_common(60)],
-    'frases_candidatas': grams.most_common(80),
-    'desacuerdos_candidatos': desacuerdos[:80],
+    'frases_candidatas': frases[:80],
+    'desacuerdos_candidatos': desacuerdos[:40],
     'memoria': {'indices': indices, 'notas': memoria, 'global': str(CL / 'CLAUDE.md') if (CL / 'CLAUDE.md').exists() else None},
     'agentes': agentes,
     'skills': skills,

@@ -84,6 +84,7 @@ scripts/
   musica.py               la pista, sincronizada con las láminas
   logos.sh                logos desde simpleicons.org
   render.sh               video + música → out/mi-wrapped.mp4
+  revisar_audio.py        volumen, saturación y golpes sincronizados, sin escuchar
 public/ejemplo.json       un wrapped completo con datos de mentira
 referencias/
   COMO-SE-HACE.md         el proceso y las lecciones del video original

@@ -39,15 +39,16 @@ No te quedes con los números crudos. Lee y cruza:
   integraciones, e-commerce, salud, educación, contenido…). **Nunca muestres nombres de clientes**
   ni de repos privados en el video: sólo categorías.
 - **Grandes proyectos:** 3 hitos del año (migraciones, lanzamientos, eventos) con una línea cada uno.
-- **Frases:** de `frases_candidatas` elige 4-6 que suenen a la persona (descarta muletillas vacías
-  como «para poder»). Pregúntale si hay alguna frase suya que quiera sí o sí aunque salga poco.
+- **Frases:** de `frases_candidatas` elige 4-6 que suenen a la persona. La lista ya viene sin rutas,
+  código ni frases cortadas, pero trae conectores («para poder», «que tenemos»): descártalos. Pregúntale si hay alguna frase suya que quiera sí o sí aunque salga poco.
 - **Desacuerdos:** de `desacuerdos_candidatos` elige 4 citas cortas, graciosas y sin datos de clientes.
 - **Familia de agentes:** si tiene agentes propios (`agentes`, skills, memoria con roles), dales
   nombre, rol de 3-4 palabras, color y accesorio. Si no tiene, salta esa lámina.
 - **Herramientas:** de `servidores_mcp_usados`, `skills` y lo que veas en repos, elige 8-16 servicios
   reales (CRM, n8n, AWS, Google, Meta…). Para logos: `bash scripts/logos.sh n8n gmail github …`
   (slugs de simpleicons.org); los que no existan quedan con iniciales.
-- **Horas:** el script mide sólo esta máquina. Si la persona usó otras, pregúntale su cifra total y
+- **Horas:** el script mide sólo esta máquina y da el rango según la pausa tolerada
+  (`horas_segun_pausa_min`: 5, 10, 15 y 30 min). Usa 10 salvo que haya motivo. Si la persona usó otras, pregúntale su cifra total y
   usa la suya, aclarando en el guion cuál es medida y cuál declarada. Compárala con algo concreto
   y divertido (jornadas de 8 h, maratones de una saga, vuelos Lima–Tokio).
 
@@ -84,5 +85,6 @@ bash scripts/render.sh --borrador   # media resolución, rápido, para revisar
 bash scripts/render.sh              # final: out/mi-wrapped.mp4
 ```
 
-Revisa 3-4 cuadros del MP4 final (`ffmpeg -ss 10 -i out/mi-wrapped.mp4 -frames:v 1 -vf scale=360:-1 x.jpg`)
+`render.sh` corre solo `scripts/revisar_audio.py` (volumen, saturación, silencios y que los golpes
+caigan en su cuadro); si marca algo, corrígelo. Revisa 3-4 cuadros del MP4 final (`ffmpeg -ss 10 -i out/mi-wrapped.mp4 -frames:v 1 -vf scale=360:-1 x.jpg`)
 y entrega el archivo diciendo qué quedó medido, qué es aproximado y qué no se pudo verificar.
